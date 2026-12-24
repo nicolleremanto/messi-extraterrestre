@@ -1,0 +1,9 @@
+# Python >= 3.11
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11            # valeurs extrêmes
+pyarrow>=15.0          # tables en parquet
+requests>=2.31
+matplotlib>=3.8
+jupyter>=1.0
+pytest>=8.0
