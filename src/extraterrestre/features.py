@@ -88,7 +88,7 @@ def profils(table_match: pd.DataFrame, cles=("joueur_id",), minutes_min=0.0) -> 
 
 
 def reference(table_match: pd.DataFrame, matchs: pd.DataFrame) -> pd.DataFrame:
-    """Lignes joueur-match des cinq championnats 2015/16."""
+    """Lignes joueur-match des quatre championnats 2015/16."""
     ligues = pd.DataFrame([{"competition_id": c, "season_id": s, "championnat": n}
                            for (c, s), n in config.REFERENCE.items()])
     m = matchs.merge(ligues, on=["competition_id", "season_id"])

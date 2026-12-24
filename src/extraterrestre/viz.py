@@ -1,4 +1,4 @@
-"""Les dix figures du rapport. Le titre énonce la conclusion, le sous-titre la mesure."""
+"""Les onze figures du rapport. Le titre énonce la conclusion, le sous-titre la mesure."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import textwrap
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
@@ -17,7 +18,19 @@ GRIS, ENCRE, ENCRE2 = "#b8b8b8", "#191919", "#666666"
 SOURCE = "Données : StatsBomb Open Data. Calculs de l'auteur."
 
 
+def _virgule(formateur):
+    if getattr(formateur, "virgule", False):
+        return formateur
+
+    def avec_virgule(self, x, pos=None):
+        return formateur(self, x, pos).replace(".", ",")
+    avec_virgule.virgule = True
+    return avec_virgule
+
+
 def style() -> None:
+    # Virgule décimale sur les axes, sans dépendre d'une locale française installée.
+    mpl.ticker.ScalarFormatter.__call__ = _virgule(mpl.ticker.ScalarFormatter.__call__)
     mpl.rcParams.update({
         "figure.dpi": 110, "savefig.dpi": 160, "savefig.bbox": "tight", "font.size": 10,
         "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#cccccc",
@@ -50,7 +63,7 @@ def distribution(note: pd.DataFrame):
         ax.plot([r.score, r.score], [0, 8], color=BLEU if messi else ENCRE2, lw=2 if messi else 1)
         ax.text(r.score, 9, _nom(r), ha="center" if messi or r.Index == 1 else ("left" if r.Index == 2 else "right"),
                 fontweight="bold" if messi else None, fontsize=10 if messi else 9)
-    ax.set(xlabel="score global (écarts-types au-dessus de la moyenne)", ylabel="nombre de joueurs")
+    ax.set(xlabel="score global (moyenne des neuf écarts à la moyenne, en points)", ylabel="nombre de joueurs")
     ax.grid(axis="x", visible=False)
     _habiller(fig, "En 2015/16, Messi est seul au bout de la distribution",
               f"Score moyen sur neuf mesures offensives, {len(note)} milieux et attaquants de quatre "
@@ -91,7 +104,7 @@ def marquer_creer(pop: pd.DataFrame):
     ax.scatter(x[~messi], y[~messi], s=26, color=GRIS, edgecolor="white", linewidth=0.7)
     ax.scatter(x[messi], y[messi], s=90, color=BLEU, edgecolor="white", linewidth=1)
     for i, r in enumerate(pop.itertuples()):
-        if r.joueur_id in {5503, 4320, 3672, 5246, 5207, 19677, 2995, 6399}:
+        if r.joueur_id in {5503, 4320, 3672, 5246, 5207, 19677, 2995, 6399, 4370}:
             gauche = r.joueur_id in {2995}
             ax.annotate(_nom(r), (x.iloc[i], y.iloc[i]), xytext=(-7 if gauche else 7, 4),
                         ha="right" if gauche else "left", textcoords="offset points",
@@ -130,7 +143,7 @@ def ponderations(poids: pd.DataFrame):
     ax.set(xlim=(0, 110), xlabel="part des pondérations où le joueur finit premier (%)")
     ax.grid(axis="y", visible=False)
     ax.tick_params(axis="y", labelcolor=ENCRE, length=0)
-    _habiller(fig, "Le choix des critères ne fait pas le résultat",
+    _habiller(fig, "Presque toutes les pondérations couronnent Messi",
               "10 000 façons de pondérer les neuf mesures, tirées au hasard ; cinq joueurs le plus souvent premiers")
     return fig
 
@@ -140,20 +153,22 @@ def carriere(c: pd.DataFrame, meilleur_autre: float, minutes_min: int = 900):
     fig, ax = plt.subplots(figsize=(9, 4), layout="constrained")
     x = np.arange(len(c))
     ax.plot(x, c["score"], color=BLEU, lw=2, marker="o", ms=8, mec="white")
+    ax.fill_between(x, c["bas"], c["haut"], color=BLEU, alpha=0.15, linewidth=0)
     ax.axhline(meilleur_autre, color=ENCRE2, lw=1)
-    ax.text(len(c) - 0.5, meilleur_autre - 0.08, "meilleur autre joueur de 2015/16 (Neymar)",
+    ax.text(len(c) - 0.6, 2.3, "trait : meilleur autre joueur de 2015/16 (Neymar)",
             ha="right", va="top", fontsize=9, color=ENCRE2)
     ax.set_xticks(x, [s[2:5] + s[7:] for s in c["saison"]])
-    ax.set(ylim=(0, 5.6), ylabel="score global (échelle 2015/16)")
+    ax.set(ylim=(0, 6.4), ylabel="score global (échelle 2015/16)")
     ax.grid(axis="x", visible=False)
     haut = c["score"].idxmax()
     ax.annotate(f"{c.loc[haut, 'saison']} : {c.loc[haut, 'score']:.1f}".replace(".", ","),
                 (list(c.index).index(haut), c.loc[haut, "score"]), xytext=(0, 9),
                 textcoords="offset points", ha="center", fontweight="bold")
     n = int((c["score"] > meilleur_autre).sum())
-    _habiller(fig, f"Une saison de Messi suffirait à faire un phénomène ; il en aligne {n}",
+    sur = int((c["p_au_dessus"] >= 0.95).sum())
+    _habiller(fig, f"{n} saisons de suite au-dessus du deuxième de 2015/16, dont {sur} sans ambiguïté",
               "Score de chaque saison de Liga de Messi (au moins 900 minutes publiées), placé sur l'échelle "
-              "des joueurs de 2015/16")
+              "des joueurs de 2015/16 ; bande : intervalle à 95 %")
     return fig
 
 
@@ -218,9 +233,29 @@ def finition(saisons: pd.DataFrame, saisons_corrigees: pd.DataFrame):
     return fig
 
 
+def contributions(pop: pd.DataFrame, a: int = config.MESSI, b: int = 4320):
+    z = analyse.ecarts(pop, *analyse.etalon(pop)).set_index(pop["joueur_id"])
+    d = pd.DataFrame({"a": z.loc[a].to_numpy(), "b": z.loc[b].to_numpy()}, index=list(MESURES.values()))
+    d = d.sort_values("a")
+    fig, ax = plt.subplots(figsize=(9, 4.4), layout="constrained")
+    y = np.arange(len(d))
+    ax.barh(y + 0.2, d["a"], height=0.36, color=BLEU, label=config.NOMS[a])
+    ax.barh(y - 0.2, d["b"], height=0.36, color=ORANGE, label=config.NOMS[b])
+    ax.set_yticks(y, d.index)
+    ax.tick_params(axis="y", labelcolor=ENCRE, length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("écarts-types au-dessus de la moyenne")
+    ax.legend(loc="lower right", reverse=False)
+    ecart = d["a"] - d["b"]
+    part = ecart.max() / ecart.sum()
+    _habiller(fig, f"Une seule mesure fournit {100 * part:.0f} % de l'avance de Messi : la passe en profondeur",
+              "Écart à la moyenne sur chacune des neuf mesures, Messi et son dauphin, 2015/16")
+    return fig
+
+
 def sensibilite(s: pd.DataFrame):
     s = s[::-1].reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(9, 5.2), layout="constrained")
+    fig, ax = plt.subplots(figsize=(9, 7), layout="constrained")
     couleurs = np.where(s["rang"] == 1, BLEU, ORANGE)
     ax.barh(s["variante"], s["avance"], color=couleurs, height=0.6)
     for i, r in s.iterrows():
@@ -232,13 +267,13 @@ def sensibilite(s: pd.DataFrame):
     ax.legend(handles=[mpl.patches.Patch(color=BLEU, label="Messi premier"),
                        mpl.patches.Patch(color=ORANGE, label="Messi devancé")],
               loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
-    _habiller(fig, f"Messi reste premier dans {int((s['rang'] == 1).sum())} variantes sur {len(s)}",
+    _habiller(fig, f"Messi reste premier dans {int((s['rang'] == 1).sum()) - 1} variantes sur {len(s) - 1}, mais avec une avance très variable",
               "Chaque ligne modifie un seul choix de l'analyse ; l'étiquette donne le rang de Messi")
     return fig
 
 
 def tout() -> None:
-    """Régénère les dix fichiers de reports/figures/."""
+    """Régénère les onze fichiers de reports/figures/."""
     from .pipeline import charger
     style()
     config.FIGURES.mkdir(parents=True, exist_ok=True)
@@ -247,7 +282,7 @@ def tout() -> None:
     pop = analyse.population(ref)
     note = analyse.noter(pop)
     boot = analyse.reechantillonner(ref, pop, note["joueur_id"].head(2).tolist())
-    t = analyse.tirs_liga(tirs, matchs)
+    t = analyse.tirs_liga(tirs, matchs, table)
     ratio = analyse.conversion(t).loc["coéquipiers", "ratio"]
     figures = {
         "01_distribution": distribution(note),
@@ -259,6 +294,7 @@ def tout() -> None:
         "07_mondiaux": mondiaux(analyse.mondiaux(table, matchs, pop)),
         "08_carriere": carriere(analyse.carriere(table, matchs, pop), note["score"].iloc[1]),
         "09_finition": finition(analyse.finition(t)[0], analyse.finition(t, ratio)[0]),
+        "11_contributions": contributions(pop),
         "10_sensibilite": sensibilite(pd.read_csv(config.PROCESSED / "sensibilite.csv")),
     }
     for nom, fig in figures.items():

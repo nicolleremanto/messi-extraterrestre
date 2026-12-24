@@ -10,7 +10,7 @@ minutes distribuées ≤ 22 × durée,"0 match(s) hors bornes, ratio moyen 0.997
 onze titulaires par équipe,0 équipe(s) sur 4262 en écart,ok,
 buts reconstruits ≤ score officiel,0 match(s) en excès sur 2131,ok,
 écart au score = buts contre son camp,3.2 % des buts,ok,2 à 4 % attendus en championnat
-buts de Messi = palmarès officiel,13 saisons exactes sur 13,ok,
+buts de Messi = palmarès officiel,16 saisons exactes sur 16,ok,
 xG entre 0 et 1,0 hors bornes sur 52993 tirs,ok,
 mesures complètes et positives,"0 manquante(s), 0 négative(s)",ok,
 calibrage du modèle xG (buts / xG),1.039 sur 37488 tirs,alerte,le modèle sous-estime légèrement les buts : voir l'épreuve 6

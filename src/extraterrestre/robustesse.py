@@ -12,15 +12,14 @@ from .features import AXES, MESURES
 
 
 def _ligne(variante: str, scores: pd.Series, joueurs: pd.Series, ids: pd.Series) -> dict:
-    ordre = scores.sort_values(ascending=False)
     messi = scores[ids == config.MESSI].iat[0]
     autres = scores[ids != config.MESSI]
     second = autres.idxmax()
     return {"variante": variante, "effectif": len(scores), "rang": int((autres > messi).sum()) + 1,
             "score": messi, "poursuivant": config.NOMS.get(ids[second], joueurs[second]),
             "score_poursuivant": autres[second],
-            # Avance rapportée à la dispersion des 10 premiers : comparable entre échelles.
-            "avance": (messi - autres[second]) / ordre.iloc[1:11].std()}
+            # Avance rapportée à la dispersion des dix meilleurs autres : comparable entre échelles.
+            "avance": (messi - autres[second]) / autres.nlargest(10).std()}
 
 
 def _score(pop: pd.DataFrame, colonnes=analyse.COLONNES) -> pd.Series:
@@ -59,6 +58,11 @@ def variantes(table_reference: pd.DataFrame, actions_ref: pd.DataFrame | None = 
     for axe, mesures in AXES.items():
         cols = [f"{m}_90" for m in MESURES if m not in mesures]
         ajouter(f"sans l'axe « {axe} »", pop, _score(pop, cols))
+    for m, nom in MESURES.items():
+        ajouter(f"sans « {nom.lower()} »".replace("(xg", "(xG").replace("(xa", "(xA").replace("(xt", "(xT"),
+                pop, _score(pop, [f"{k}_90" for k in MESURES if k != m]))
+    ecretes = analyse.ecarts(pop, *analyse.etalon(pop)).clip(upper=5)
+    ajouter("écarts plafonnés à 5", pop, ecretes.mean(axis=1))
     rangs = pop[analyse.COLONNES].rank(pct=True)
     ajouter("percentiles au lieu d'écarts-types", pop, rangs.mean(axis=1))
     racine = np.sqrt(pop[analyse.COLONNES].clip(lower=0))
@@ -82,8 +86,7 @@ def variantes(table_reference: pd.DataFrame, actions_ref: pd.DataFrame | None = 
                                    ("grille xT 24 × 16", (24, 16), False),
                                    ("xT avec coût des pertes", config.GRILLE_XT, True)):
             surface = xt.estimer(actions_ref, grille)
-            a = actions_ref.copy()
-            a = features.enrichir(a, xt.estimer(actions_ref))
+            a = features.enrichir(actions_ref, xt.estimer(actions_ref))
             gain = xt.valoriser(a, surface, grille, cout_perte=perte)
             a["xt"] = np.where(a["coup_arrete"], 0.0, gain)
             pres = presences[presences["match_id"].isin(table_reference["match_id"].unique())]

@@ -67,7 +67,8 @@ def test_tirs_liga_ne_garde_que_les_matchs_de_messi():
     matchs = pd.DataFrame({"match_id": [1, 2], "competition_id": 11, "season_id": 27, "saison": "2015/2016"})
     tirs = pd.DataFrame({"match_id": [1, 1, 1, 2], "joueur_id": [5503, 8, 9, 8], "equipe_id": [217, 217, 3, 217],
                          "penalty": False, "xg": 0.1, "reussi": False})
-    assert analyse.tirs_liga(tirs, matchs)["camp"].tolist() == ["Messi", "coéquipiers", "adversaires"]
+    presences = pd.DataFrame({"match_id": [1], "joueur_id": [5503]})
+    assert analyse.tirs_liga(tirs, matchs, presences)["camp"].tolist() == ["Messi", "coéquipiers", "adversaires"]
 
 
 def test_part_equipe_somme_a_la_production(championnat):
@@ -87,3 +88,20 @@ def test_determinisme(championnat):
     pop = analyse.population(championnat)
     a, b = (robustesse.empreinte(analyse.ponderations(pop, tirages=300)) for _ in range(2))
     assert a == b
+
+
+def test_dependance_revele_une_mesure_dominante(championnat):
+    """Un joueur fort sur une seule mesure perd son avance quand on la retire."""
+    t = championnat.copy()
+    messi = t["joueur_id"] == config.MESSI
+    for m in analyse.MESURES:
+        t.loc[messi, m] = 60.0 if m == "xt" else 1.0
+    d = analyse.dependance(t, analyse.population(t), "xt")
+    avance = d["score_messi"] - d["score_second"]
+    assert avance.iloc[0] - avance.iloc[1] > 0.5
+
+
+def test_series_plus_courtes_plus_dispersees(championnat):
+    pop = analyse.population(championnat)
+    court, long = (analyse.reechantillonner(championnat, pop, [1], 1000, matchs_par_tirage=n)[1].std() for n in (4, 20))
+    assert court > 1.5 * long

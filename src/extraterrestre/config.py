@@ -57,8 +57,10 @@ GRAINE = 20260
 TIRAGES = 10_000
 
 # Buts de Messi en Liga selon le palmarès officiel de la compétition : contrôle externe,
-# qui ne vient pas de StatsBomb. Seules les saisons entièrement publiées sont listées.
+# qui ne vient pas de StatsBomb. 2007/08 manque : un de ses
+# 28 matchs, et ses deux buts, ne sont pas dans la source.
 BUTS_OFFICIELS = {
+    "2004/2005": 1, "2005/2006": 6, "2006/2007": 14,
     "2008/2009": 23, "2009/2010": 34, "2010/2011": 31, "2011/2012": 50, "2012/2013": 46,
     "2013/2014": 28, "2014/2015": 43, "2015/2016": 26, "2016/2017": 37, "2017/2018": 34,
     "2018/2019": 36, "2019/2020": 25, "2020/2021": 30}

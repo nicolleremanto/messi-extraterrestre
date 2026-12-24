@@ -56,11 +56,17 @@ def resultats() -> dict:
     autres = note.loc[note["joueur_id"] != config.MESSI, "score"]
     boot = analyse.reechantillonner(ref, pop, [int(messi["joueur_id"]), int(second["joueur_id"])])
     poids = analyse.ponderations(pop)
-    t = analyse.tirs_liga(tirs, matchs)
+    t = analyse.tirs_liga(tirs, matchs, table)
     conv = analyse.conversion(t)
     monde = analyse.mondiaux(table, matchs, pop)
     avec = analyse.avec_sans(tirs, matchs, table)
+    carriere = analyse.carriere(table, matchs, pop)
+    dep = analyse.dependance(ref, pop, "passes_profondeur")
     return {
+        "sans_passes_profondeur": dep.iloc[1].to_dict(),
+        "rarete_selon_seuil": analyse.seuils_rarete(note).to_dict("records"),
+        "series_courtes": analyse.series_courtes(table, matchs, pop).to_dict("records"),
+        "saisons_au_dessus_95": int((carriere["p_au_dessus"] >= 0.95).sum()),
         "population": len(pop),
         "premier": messi["joueur"], "score": float(messi["score"]),
         "pire_rang": int(messi["pire_rang"]),
@@ -72,7 +78,7 @@ def resultats() -> dict:
         "p_devant_second": float((boot.iloc[:, 0] > boot.iloc[:, 1]).mean()),
         "part_ponderations_premier": float(
             poids.loc[poids["joueur_id"] == config.MESSI, "part_premier"].sum()),
-        "saisons_en_tete": int((analyse.carriere(table, matchs, pop)["rang_equivalent"] == 1).sum()),
+        "saisons_en_tete": int((carriere["rang_equivalent"] == 1).sum()),
         "mondiaux": monde.loc[monde["joueur_id"] == config.MESSI,
                               ["saison", "minutes", "score", "rang", "effectif"]].to_dict("records"),
         "conversion": conv["ratio"].to_dict(),
