@@ -1,0 +1,80 @@
+{
+  "avec_sans": {
+    "False": {
+      "points": 2.4,
+      "xg_contre": 1.02434830574,
+      "xg_pour": 2.3024546284
+    },
+    "True": {
+      "points": 2.393939393939394,
+      "xg_contre": 0.8115477647121212,
+      "xg_pour": 1.9707528812606059
+    }
+  },
+  "conversion": {
+    "Messi": 1.5515436875456536,
+    "adversaires": 0.9566669840685957,
+    "coéquipiers": 1.213568009644378
+  },
+  "finition_brute": {
+    "attendu": 265.5419910552,
+    "bas": 238.0,
+    "buts": 412,
+    "exces": 146.45800894479999,
+    "haut": 294.0,
+    "p": 9.999000099990002e-05,
+    "tirs": 2278
+  },
+  "finition_corrigee": {
+    "attendu": 321.3305239466071,
+    "bas": 293.0,
+    "buts": 412,
+    "exces": 90.66947605339288,
+    "haut": 351.0,
+    "p": 9.999000099990002e-05,
+    "tirs": 2278
+  },
+  "ic_score": [
+    3.7871984683119364,
+    5.6566958366922
+  ],
+  "ic_second": [
+    2.669857258923323,
+    4.042216427592416
+  ],
+  "matchs_sans": 5,
+  "meilleur_pire_rang_autres": 37,
+  "mondiaux": [
+    {
+      "effectif": 126,
+      "minutes": 386.12365,
+      "rang": 3,
+      "saison": "2018",
+      "score": 1.796366020114087
+    },
+    {
+      "effectif": 113,
+      "minutes": 791.2344,
+      "rang": 4,
+      "saison": "2022",
+      "score": 1.8120602596089843
+    }
+  ],
+  "p_devant_second": 0.98875,
+  "part_ponderations_premier": 0.9835,
+  "pire_rang": 18,
+  "population": 751,
+  "premier": "Lionel Andrés Messi Cuccittini",
+  "rarete": {
+    "attendus": 0.08636647443636165,
+    "effectif": 750,
+    "forme": 0.059561786624863805,
+    "p": 0.00011515529924848221,
+    "p_bas": 0.0,
+    "p_haut": 0.0008131786265073511
+  },
+  "saisons_en_tete": 13,
+  "score": 4.686320255445619,
+  "score_second": 3.328850195611734,
+  "second": "Neymar da Silva Santos Junior"
+}

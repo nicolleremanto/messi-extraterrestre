@@ -1,0 +1,16 @@
+contrôle,constat,statut,commentaire
+unicité des matchs,"2131 lignes, 0 doublon(s)",ok,
+unicité joueur-match,"59483 lignes, 0 doublon(s)",ok,
+calendrier complet : Liga,380 matchs sur 380,ok,
+calendrier complet : Premier League,380 matchs sur 380,ok,
+calendrier complet : Serie A,380 matchs sur 380,ok,
+calendrier complet : Ligue 1,377 matchs sur 380,alerte,matchs absents de la source
+durée de match plausible (85 à 145 min),0 match(s) hors bornes,ok,
+minutes distribuées ≤ 22 × durée,"0 match(s) hors bornes, ratio moyen 0.997",ok,
+onze titulaires par équipe,0 équipe(s) sur 4262 en écart,ok,
+buts reconstruits ≤ score officiel,0 match(s) en excès sur 2131,ok,
+écart au score = buts contre son camp,3.2 % des buts,ok,2 à 4 % attendus en championnat
+buts de Messi = palmarès officiel,13 saisons exactes sur 13,ok,
+xG entre 0 et 1,0 hors bornes sur 52993 tirs,ok,
+mesures complètes et positives,"0 manquante(s), 0 négative(s)",ok,
+calibrage du modèle xG (buts / xG),1.039 sur 37488 tirs,alerte,le modèle sous-estime légèrement les buts : voir l'épreuve 6
