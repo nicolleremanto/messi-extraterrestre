@@ -1,0 +1,19 @@
+# Journal des décisions
+
+## 24 décembre 2026
+
+| Décision | Raison |
+| --- | --- |
+| Figer le commit de StatsBomb | la source est un dépôt Git : autant profiter d'une version exacte |
+| Retirer la Bundesliga | 34 matchs sur 306, vus en comptant les calendriers et non en lisant la documentation |
+| Exclure les coups de pied arrêtés de la création | sinon on récompense celui qui tire les corners |
+| Estimer la queue sans Messi | l'inclure reviendrait à lui demander de prouver sa propre normalité |
+| Donner deux chiffres de finition | les coéquipiers dépassent aussi leurs xG, de 21 % |
+| Garder les résultats défavorables dans le résumé | Coupe du monde, ballon touché et part d'équipe changent la conclusion |
+
+**Erreurs commises, et comment elles ont été vues**
+
+* « Cinq championnats complets » : hypothèse fausse, repérée parce que le total de matchs (2 165) était trop faible.
+* Le contrôle de complétude comptait les clubs à domicile seulement. Un calendrier amputé des matchs à domicile d'un club passait
+  pour complet. Repéré par un test qui fabrique l'anomalie.
+* Excès de finition attribué d'abord entièrement à Messi, avant la comparaison avec ses coéquipiers.
