@@ -43,22 +43,46 @@ variantes qui retirent une famille entière.
 
 ## 4. Les épreuves
 
-**Rareté.** Les scores ne suivent pas une loi normale (asymétrie de 0,8 sans Messi) : un « 4,7 sigma » lu dans une
-table gaussienne donnerait un sur un million, chiffre spectaculaire et faux. On ajuste une loi de Pareto généralisée aux
+**Le score n'est pas un « sigma ».** C'est une moyenne de neuf écarts-types ; sa propre dispersion vaut 0,69. Il s'exprime
+donc en points.
+
+**Rareté.** Les scores ne suivent pas une loi normale (asymétrie de 0,8 sans Messi) : lire la position de Messi dans une
+table gaussienne donnerait une rareté astronomique, spectaculaire et fausse. On ajuste une loi de Pareto généralisée aux
 dépassements du neuvième décile, *sans Messi*. Résultat : 1 sur 8 700, avec une borne haute de 1 sur 1 230. La borne basse du
-bootstrap est nulle, car certains tirages donnent une queue bornée. On ne retient que l'ordre de grandeur.
+bootstrap est nulle, car certains tirages donnent une queue bornée. Le début de la queue est lui aussi un choix : du quantile 80 % au
+quantile 95 %, le nombre de joueurs attendus à ce niveau va de 0,015 à 0,09, sans tendance régulière. On ne retient que « moins
+d'un sur dix ».
 
 **Hasard.** Bootstrap sur les matchs du joueur. L'étalon (moyenne et écart-type de la population) reste fixe : on mesure
 l'incertitude du joueur, pas celle de la population.
 
 **Critères.** Poids tirés selon une loi de Dirichlet(1), uniforme sur toutes les répartitions possibles.
 
+**La dépendance à une mesure.** La première version concluait que « le choix des critères ne fait pas le résultat », sur la foi
+des pondérations et du retrait de familles entières. Une relecture indépendante a retiré les mesures une à une et montré que la passe
+en profondeur, où Messi est à 12 écarts-types, fournit 1,0 des 1,36 point d'avance. Le tableau complet (`analyse.dependance`) :
+
+| | Neuf mesures | Sans les passes en profondeur |
+| --- | --- | --- |
+| Score de Messi / Neymar | 4,69 / 3,33 | 3,72 / 3,32 |
+| Devant Neymar après rééchantillonnage | 99 % | 79 % |
+| Pondérations gagnées | 98 % | 87 % |
+| Joueurs attendus à ce niveau | 0,09 | 0,23 |
+
+Fallait-il retirer cette mesure ? Non : elle a été choisie avant de voir les résultats, et la passe qui casse une défense
+est bien un talent. Mais l'ampleur de l'écart dépend d'elle, et le lecteur doit le savoir. Le score principal est donc
+inchangé, et sa fragilité est affichée à côté.
+
 **Équipe.** Quatre angles, aucun suffisant seul : coéquipiers dans les mêmes matchs, sélection nationale, Barça sans
-lui, part de la production de l'équipe. Le troisième ne repose que sur 5 matchs.
+lui, part de la production de l'équipe. Le troisième ne repose que sur 5 matchs. Pour la Coupe du monde, on vérifie
+que la baisse ne vient pas du petit nombre de matchs, en tirant des séries aussi courtes dans ses matchs de Liga
+(`analyse.series_courtes`) : 1,6 % et 0,1 % sont aussi faibles.
 
 **Durée.** Projection de chaque saison sur l'échelle de 2015/16. Hypothèse invérifiable ici : un niveau général stable.
+Chaque saison a son intervalle : sur treize saisons au-dessus de Neymar 2015/16, sept le sont avec une probabilité d'au moins 95 %,
+et 2020/21 seulement à 63 %.
 
-**Finition.** Simulation tir par tir. La première version concluait à +146 buts dus à Messi. Le contrôle sur ses
+**Finition.** Simulation tir par tir. La première version concluait à +146 buts tous dus à Messi. Le contrôle sur ses
 coéquipiers (buts / xG de 1,21) et ses adversaires (0,96) a montré que le modèle se trompe sur le Barça en général. La version
 publiée donne les deux chiffres. Le facteur correctif est traité comme connu, alors qu'il est lui-même estimé ; il
 faudrait qu'il atteigne 1,55 pour effacer l'excès.
@@ -69,11 +93,12 @@ Publié au même titre que le reste :
 
 * 3ᵉ et 4ᵉ en Coupe du monde ;
 * 2ᵉ par ballon touché, 3ᵉ en part de la production de l'équipe ;
+* une avance divisée par trois quand on retire une mesure sur neuf ;
 * 8ᵉ seulement sur l'axe « marquer » en 2015/16 ;
 * un Barça qui, sur cinq matchs, ne souffre pas de son absence.
 
 ## 6. Ce que la méthode ne permet pas
 
 Classer des joueurs d'époques différentes ; juger le jeu défensif ; séparer complètement le joueur de son équipe ; dire ce
-que Messi aurait fait ailleurs. Les saisons 2004/05 à 2007/08 sont incomplètes à la source (77 matchs publiés), donc plus
-incertaines que les suivantes.
+que Messi aurait fait ailleurs. Les saisons 2004/05 à 2007/08 sont plus incertaines que les suivantes parce que Messi y a peu
+joué ; un seul de ses matchs, en 2007/08, manque à la source.

@@ -1,5 +1,7 @@
 # Messi était-il un extraterrestre ?
 
+[![tests](https://github.com/nicolleremanto/messi-extraterrestre/actions/workflows/tests.yml/badge.svg)](https://github.com/nicolleremanto/messi-extraterrestre/actions/workflows/tests.yml)
+
 Une question de comptoir, traitée comme un problème de statistique : à quel point Messi
 s'écarte-t-il de ce que produit le reste du football professionnel, et cet écart
 survit-il quand on retire la chance, le choix des critères et l'effet du Barça ?
@@ -24,19 +26,19 @@ football.
 
 **En club, oui, au sens statistique du terme ; en Coupe du monde, non.** Sur la seule
 saison où l'on peut le comparer à tout le monde (2015/16), Messi devance le deuxième de
-751 joueurs d'une marge qui résiste au hasard et au choix des critères, et il tient ce
-niveau pendant treize saisons. En revanche, son avance disparaît quand on raisonne par
-ballon touché ou en part de la production de son équipe, et en Coupe du monde il est un
-très grand joueur parmi d'autres.
+751 joueurs, et ce **rang** tient dans 23 des 25 variantes de l'analyse. L'**ampleur** de
+l'avance est plus fragile : les trois quarts viennent d'une seule mesure, la passe en
+profondeur. Il garde ce niveau pendant treize saisons. En Coupe du monde, en revanche, il
+est un très grand joueur parmi d'autres, et la malchance ne suffit pas à l'expliquer.
 
 | Épreuve | Ce qu'elle montre | Ce qu'elle ne montre pas |
 | --- | --- | --- |
-| Rareté : score de 4,7 écarts-types, contre 3,3 pour Neymar, deuxième | Dans une population de cette taille, on attendrait 0,09 joueur à ce niveau | Une rareté précise : l'intervalle va d'« un sur 1 200 » à l'infini |
-| Hasard d'une saison : devant Neymar dans 99 % des saisons retirées au sort | L'écart n'est pas une bonne série de matchs | Que la saison 2015/16 est représentative de sa carrière (voir la durée) |
-| Critères : premier avec 98 % de 10 000 pondérations aléatoires | On ne l'a pas couronné en choisissant les mesures | Qu'il est meilleur dans ce qu'on ne mesure pas : défense, pressing, jeu sans ballon |
+| Rareté : score de 4,7 points, contre 3,3 pour Neymar, deuxième | Dans une population de cette taille, on attendrait 0,02 à 0,23 joueur à ce niveau selon les choix de calcul | Une rareté précise : on extrapole au-delà des données |
+| Hasard d'une saison : devant Neymar dans 99 % des saisons retirées au sort, 79 % sans les passes en profondeur | L'écart n'est sans doute pas une bonne série de matchs | Que la saison 2015/16 est représentative de sa carrière (voir la durée) |
+| Critères : premier avec 98 % de 10 000 pondérations aléatoires, 87 % sans les passes en profondeur | On ne l'a pas couronné en choisissant les poids | Qu'il est meilleur dans ce qu'on ne mesure pas : défense, pressing, jeu sans ballon |
 | Équipe : meilleur joueur offensif du Barça 14 saisons de suite, dans les mêmes matchs | Le Barça ne fabrique pas des Messi en série | Que l'équipe n'y est pour rien : en part de la production de son équipe, il est 3ᵉ |
-| Durée : 13 saisons au-dessus du meilleur autre joueur de 2015/16 | Le plus étonnant n'est pas le pic, c'est le plateau | Le niveau de ses rivaux les autres années, non publié |
-| Finition : 146 buts de plus que prévu, ramenés à 91 après correction | Il convertit mieux que les autres finisseurs du même Barça | Que tout l'excès lui revient : ses coéquipiers dépassent aussi leurs xG de 21 % |
+| Durée : 13 saisons au-dessus du meilleur autre joueur de 2015/16, dont 7 sans ambiguïté statistique | Le plus étonnant n'est pas le pic, c'est le plateau | Le niveau de ses rivaux les autres années, non publié |
+| Finition : 146 buts de plus que prévu, ramenés à 90 après correction | Il convertit mieux que les autres finisseurs du même Barça | Que tout l'excès lui revient : ses coéquipiers dépassent aussi leurs xG de 21 % |
 
 ## La question et sa difficulté
 
@@ -59,9 +61,10 @@ occasions à chacun. Une partie de ce qu'on lui attribue peut venir de ses coéq
 
 Chaque joueur est résumé par **neuf mesures** pour 90 minutes, en trois familles : marquer
 (buts, xG, tirs), faire marquer (xA, passes menant à un tir, passes en profondeur) et faire
-avancer le ballon (menace ajoutée, passes et conduites vers le but, dribbles). Penalties,
-corners et coups francs sont exclus, sauf les coups francs tirés directement au but. Le
-**score** est la moyenne des neuf écarts à la moyenne. Messi passe ensuite six épreuves,
+avancer le ballon (menace ajoutée, passes et conduites vers le but, dribbles). Les
+penalties sont exclus, ainsi que toute passe sur coup de pied arrêté ou touche ; les coups francs
+tirés directement au but comptent. Sur chaque mesure, on compte de combien d'écarts-types le
+joueur dépasse la moyenne ; le **score**, en points, est la moyenne de ces neuf écarts. Messi passe ensuite six épreuves,
 dont chacune peut le ramener sur Terre :
 
 1. **Rareté.** On estime la queue de la distribution *sans lui*, puis la probabilité d'y
@@ -73,7 +76,7 @@ dont chacune peut le ramener sur Terre :
 6. **Finition.** On rejoue chacun de ses 2 278 tirs avec la probabilité de marquer d'un
    tireur moyen, puis avec celle de ses coéquipiers.
 
-Enfin, quinze choix faits à la main sont modifiés un à un. Le détail est dans
+Enfin, vingt-cinq variantes modifient un choix à la fois. Le détail est dans
 [`docs/methode.md`](docs/methode.md).
 
 ## Les données
@@ -99,7 +102,7 @@ compte que 34 matchs sur 306, tous du Bayer Leverkusen. Elle a été retirée : 
 Lewandowski ni Müller ne sont donc dans la comparaison.
 
 **Contrôle externe.** Les buts de Messi reconstruits tir par tir tombent juste avec le
-palmarès officiel pour les 13 saisons entièrement publiées. Les 15 contrôles sont dans
+palmarès officiel pour 16 saisons sur 17 ; il manque un match à la source en 2007/08. Les 15 contrôles sont dans
 [`data/processed/controles_qualite.csv`](data/processed/controles_qualite.csv).
 
 ## Les résultats en huit figures
@@ -109,16 +112,16 @@ palmarès officiel pour les 13 saisons entièrement publiées. Les 15 contrôles
 ![Distribution du score global des 751 joueurs](reports/figures/01_distribution.png)
 
 **Comment lire.** Chaque barre compte des joueurs selon leur score. Zéro est la moyenne ;
-un point est un écart-type.
+un joueur à 4,7 dépasse la moyenne de 4,7 écarts-types *en moyenne sur les neuf mesures*.
 
 **Ce qu'on en conclut.** Messi est à 4,7, le deuxième à 3,3. L'écart entre eux
 (1,4) dépasse celui qui sépare Neymar du huitième (1,1). Pour savoir si c'est anormal, on
 ajuste une loi de valeurs extrêmes aux 750 *autres* joueurs : elle prévoit 0,09 joueur à
-ce niveau, soit environ un sur 8 700.
+ce niveau, contre 0,70 au niveau de Neymar : trouver un Neymar était normal, pas un Messi.
 
-**Limites.** Extrapoler une queue à partir de 75 joueurs est fragile. L'intervalle à 95 %
-va d'un sur 1 200 à « jamais ». On retient « nettement plus rare qu'un premier
-ordinaire », pas le chiffre.
+**Limites.** Extrapoler une queue à partir de 75 joueurs est fragile. Selon l'endroit où l'on
+fait commencer la queue, on attend de 0,02 à 0,09 joueur, et 0,23 si l'on retire les passes en
+profondeur. On retient « plus rare qu'un premier ordinaire », pas un chiffre.
 
 ### 2. Aucun point faible
 
@@ -130,6 +133,14 @@ ordinaire », pas le chiffre.
 sur 751. Le deuxième joueur le plus complet, Neymar, descend à la 37ᵉ place ; Bale et Di
 María au-delà de la 150ᵉ. Il est rarement le meilleur de tous dans une case donnée : c'est
 la combinaison qui n'existe pas ailleurs.
+
+**Une mesure pèse lourd.** Sur la passe en profondeur, il est à 12 écarts-types de la moyenne :
+
+![Écart à la moyenne de Messi et de Neymar sur les neuf mesures](reports/figures/11_contributions.png)
+
+Cette seule mesure, un geste rare (51 passes de Messi dans la saison), fournit 74 % de son avance sur
+Neymar. Sans elle, il reste premier, mais 3,7 contre 3,3 : l'écart devient celui d'un grand
+premier, pas celui d'une autre planète.
 
 **Limites.** Neuf mesures offensives. Rien ici ne parle de défense ni de pressing, où il
 était en retrait.
@@ -148,7 +159,7 @@ Higuaín, Ronaldo ou Suárez le devancent sur cet axe.
 **Limites.** Un poste libre comme le sien permet ce double rôle ; un avant-centre n'a pas
 la même occasion de créer.
 
-### 4. Les critères ne font pas le vainqueur
+### 4. Les poids ne font pas le vainqueur
 
 ![Part des pondérations aléatoires qui placent chaque joueur premier](reports/figures/05_ponderations.png)
 
@@ -158,7 +169,8 @@ le joueur finit premier.
 **Ce qu'on en conclut.** 98,4 % couronnent Messi. Les rares exceptions donnent le plus
 souvent plus de la moitié du poids aux mesures de buteur.
 
-**Limites.** Les poids changent, pas la liste des neuf mesures.
+**Limites.** Les poids changent, pas la liste. Sans les passes en profondeur, la part tombe à
+87 % : toujours une large majorité, mais plus une quasi-certitude.
 
 ### 5. L'effet Barça : réel, mais insuffisant
 
@@ -183,21 +195,24 @@ d'occasions (2,3 xG contre 2,0), mais cinq matchs ne prouvent rien.
 **Comment lire.** Le même score, pour les joueurs d'au moins 270 minutes.
 
 **Ce qu'on en conclut.** 3ᵉ sur 126 en 2018, 4ᵉ sur 113 en 2022, l'année du titre. Excellent,
-mais ni premier ni hors norme : 1,8 écart-type au lieu de plus de 4 en club. C'est le
-résultat qui contredit le plus la thèse de l'extraterrestre.
+mais ni premier ni hors norme : 1,8 point, contre 3,4 à 4,8 en club selon les saisons. Est-ce
+parce qu'un Mondial ne compte que quelques matchs ? On a tiré 10 000 séries aussi courtes parmi ses
+matchs de Liga : 1,6 % sont aussi faibles que 2018, 0,1 % que 2022. Le hasard seul n'explique
+donc pas la baisse. C'est le résultat qui contredit le plus la thèse de l'extraterrestre.
 
-**Limites.** Quatre et sept matchs : à cette échelle le hasard pèse lourd. Les cinq
-penalties de 2022 sont exclus du score, comme tous les autres.
+**Limites.** On ne sait pas départager les autres causes : des coéquipiers différents, des
+adversaires plus forts, l'âge (31 et 35 ans). Les cinq penalties de 2022 sont exclus du score, comme tous les autres.
 
 ### 7. Le plus étonnant : la durée
 
 ![Score de chaque saison de Liga de Messi](reports/figures/08_carriere.png)
 
-**Comment lire.** Chaque point est une saison ; le trait est le score du meilleur autre
-joueur de 2015/16.
+**Comment lire.** Chaque point est une saison ; la bande est son
+intervalle à 95 %, le trait le score du meilleur autre joueur de 2015/16.
 
 **Ce qu'on en conclut.** Treize saisons consécutives, de 2008/09 à 2020/21, passent
-au-dessus d'un niveau que personne d'autre n'atteint en 2015/16. Son rôle change en
+au-dessus d'un niveau que personne d'autre n'atteint en 2015/16. Sept le font sans ambiguïté ; pour
+les autres, comme 2012/13 ou 2020/21, l'intervalle touche le trait. Son rôle change en
 route : à partir de 2014/15, il est le plus souvent davantage créateur que buteur.
 
 **Limites.** L'échelle est celle de 2015/16. On suppose que le niveau général a peu changé,
@@ -214,7 +229,7 @@ ses coéquipiers.
 **Ce qu'on en conclut.** 412 buts pour 266 attendus : aucune des 10 000 carrières simulées
 n'y arrive. Mais ses coéquipiers dépassent eux aussi le modèle, de 21 %, alors que leurs
 adversaires sont à −4 %. Le modèle sous-estime donc les occasions du Barça, ou le Barça
-recrute de bons finisseurs. En corrigeant de cet effet, l'excès tombe de 146 à 91 buts, et
+recrute de bons finisseurs. En corrigeant de cet effet, l'excès tombe de 146 à 90 buts, et
 reste hors de portée du hasard.
 
 **Limites.** Les occasions de ses coéquipiers viennent souvent de Messi : la correction
@@ -224,8 +239,9 @@ lui retire peut-être une part de son propre mérite.
 
 ![Rang de Messi quand on modifie chaque choix de l'analyse](reports/figures/10_sensibilite.png)
 
-Messi reste premier dans 14 variantes sur 16. Les deux exceptions disent la même chose :
-par ballon touché il est 2ᵉ derrière Suárez, et en part de l'équipe 3ᵉ. **Une bonne part de
+Messi reste premier dans 23 variantes sur 25. Son avance fond quand on retire les passes en
+profondeur, quand on plafonne les valeurs extrêmes ou quand on ne garde que les rangs. Il perd la
+tête dans deux cas : par ballon touché il est 2ᵉ derrière Suárez, et en part de l'équipe 3ᵉ. **Une bonne part de
 son avance vient de ce qu'il touche énormément de ballons et reste excellent malgré ce
 volume**, pas de ce que chacun de ses ballons serait sans égal.
 
@@ -272,9 +288,9 @@ src/extraterrestre/
 ├── xt.py           modèle de menace attendue
 ├── features.py     neuf mesures par joueur et par match
 ├── analyse.py      les six épreuves
-├── robustesse.py   quinze choix modifiés un à un
+├── robustesse.py   vingt-cinq variantes, une par choix
 ├── quality.py      quinze contrôles de qualité
-├── viz.py          dix figures
+├── viz.py          onze figures
 └── pipeline.py     orchestration (python -m extraterrestre.pipeline)
 
 notebooks/rapport.ipynb   le rapport
@@ -295,5 +311,5 @@ Par ordre de gravité :
    codés : rien ici ne permet de dire que Messi est le meilleur de l'histoire.
 4. **L'équipe n'est jamais tout à fait séparable du joueur.** On encadre l'effet Barça, on
    ne l'élimine pas.
-5. **Le score est une moyenne simple.** Les variantes montrent que le rang en dépend peu,
-   pas qu'il existe une « vraie » mesure du talent.
+5. **Le score est une moyenne simple**, sensible à une valeur extrême sur une seule mesure. Le
+   rang de Messi y résiste ; l'ampleur de son avance, non.
