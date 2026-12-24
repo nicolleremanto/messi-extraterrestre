@@ -51,7 +51,7 @@ table gaussienne donnerait une rareté astronomique, spectaculaire et fausse. On
 dépassements du neuvième décile, *sans Messi*. Résultat : 1 sur 8 700, avec une borne haute de 1 sur 1 230. La borne basse du
 bootstrap est nulle, car certains tirages donnent une queue bornée. Le début de la queue est lui aussi un choix : du quantile 80 % au
 quantile 95 %, le nombre de joueurs attendus à ce niveau va de 0,015 à 0,09, sans tendance régulière. On ne retient que « moins
-d'un sur dix ».
+d'un sur dix avec les neuf mesures ».
 
 **Hasard.** Bootstrap sur les matchs du joueur. L'étalon (moyenne et écart-type de la population) reste fixe : on mesure
 l'incertitude du joueur, pas celle de la population.
@@ -69,8 +69,8 @@ en profondeur, où Messi est à 12 écarts-types, fournit 1,0 des 1,36 point d'a
 | Pondérations gagnées | 98 % | 87 % |
 | Joueurs attendus à ce niveau | 0,09 | 0,23 |
 
-Fallait-il retirer cette mesure ? Non : elle a été choisie avant de voir les résultats, et la passe qui casse une défense
-est bien un talent. Mais l'ampleur de l'écart dépend d'elle, et le lecteur doit le savoir. Le score principal est donc
+Fallait-il retirer cette mesure ? Non : la passe qui casse une défense est bien un talent, et retirer après coup la mesure qui avantage
+un joueur est aussi arbitraire que de l'ajouter. Mais l'ampleur de l'écart dépend d'elle, et le lecteur doit le savoir. Le score principal est donc
 inchangé, et sa fragilité est affichée à côté.
 
 **Équipe.** Quatre angles, aucun suffisant seul : coéquipiers dans les mêmes matchs, sélection nationale, Barça sans
@@ -79,11 +79,11 @@ que la baisse ne vient pas du petit nombre de matchs, en tirant des séries auss
 (`analyse.series_courtes`) : 1,6 % et 0,1 % sont aussi faibles.
 
 **Durée.** Projection de chaque saison sur l'échelle de 2015/16. Hypothèse invérifiable ici : un niveau général stable.
-Chaque saison a son intervalle : sur treize saisons au-dessus de Neymar 2015/16, sept le sont avec une probabilité d'au moins 95 %,
+Chaque saison a son intervalle : sur treize saisons au-dessus de Neymar 2015/16, six ont un intervalle à 95 % entièrement au-dessus,
 et 2020/21 seulement à 63 %.
 
 **Finition.** Simulation tir par tir. La première version concluait à +146 buts tous dus à Messi. Le contrôle sur ses
-coéquipiers (buts / xG de 1,21) et ses adversaires (0,96) a montré que le modèle se trompe sur le Barça en général. La version
+coéquipiers (buts / xG de 1,22) et ses adversaires (0,96) a montré que le modèle se trompe sur le Barça en général. La version
 publiée donne les deux chiffres. Le facteur correctif est traité comme connu, alors qu'il est lui-même estimé ; il
 faudrait qu'il atteigne 1,55 pour effacer l'excès.
 

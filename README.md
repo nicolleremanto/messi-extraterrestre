@@ -16,7 +16,7 @@ football.
 2. [La question et sa difficulté](#la-question-et-sa-difficulté)
 3. [La démarche en six épreuves](#la-démarche-en-six-épreuves)
 4. [Les données](#les-données)
-5. [Les résultats en huit figures](#les-résultats-en-huit-figures)
+5. [Les résultats en huit points](#les-résultats-en-huit-points)
 6. [Glossaire](#glossaire)
 7. [Reproduire](#reproduire)
 8. [Organisation du dépôt](#organisation-du-dépôt)
@@ -37,8 +37,8 @@ est un très grand joueur parmi d'autres, et la malchance ne suffit pas à l'exp
 | Hasard d'une saison : devant Neymar dans 99 % des saisons retirées au sort, 79 % sans les passes en profondeur | L'écart n'est sans doute pas une bonne série de matchs | Que la saison 2015/16 est représentative de sa carrière (voir la durée) |
 | Critères : premier avec 98 % de 10 000 pondérations aléatoires, 87 % sans les passes en profondeur | On ne l'a pas couronné en choisissant les poids | Qu'il est meilleur dans ce qu'on ne mesure pas : défense, pressing, jeu sans ballon |
 | Équipe : meilleur joueur offensif du Barça 14 saisons de suite, dans les mêmes matchs | Le Barça ne fabrique pas des Messi en série | Que l'équipe n'y est pour rien : en part de la production de son équipe, il est 3ᵉ |
-| Durée : 13 saisons au-dessus du meilleur autre joueur de 2015/16, dont 7 sans ambiguïté statistique | Le plus étonnant n'est pas le pic, c'est le plateau | Le niveau de ses rivaux les autres années, non publié |
-| Finition : 146 buts de plus que prévu, ramenés à 90 après correction | Il convertit mieux que les autres finisseurs du même Barça | Que tout l'excès lui revient : ses coéquipiers dépassent aussi leurs xG de 21 % |
+| Durée : 13 saisons au-dessus du meilleur autre joueur de 2015/16, dont 6 sans ambiguïté statistique | Le plus étonnant n'est pas le pic, c'est le plateau | Le niveau de ses rivaux les autres années, non publié |
+| Finition : 146 buts de plus que prévu, ramenés à 90 après correction | Il convertit mieux que les autres finisseurs du même Barça | Que tout l'excès lui revient : ses coéquipiers dépassent aussi leurs xG de 22 % |
 
 ## La question et sa difficulté
 
@@ -105,7 +105,7 @@ Lewandowski ni Müller ne sont donc dans la comparaison.
 palmarès officiel pour 16 saisons sur 17 ; il manque un match à la source en 2007/08. Les 15 contrôles sont dans
 [`data/processed/controles_qualite.csv`](data/processed/controles_qualite.csv).
 
-## Les résultats en huit figures
+## Les résultats en huit points
 
 ### 1. Seul au bout de la distribution
 
@@ -211,7 +211,7 @@ adversaires plus forts, l'âge (31 et 35 ans). Les cinq penalties de 2022 sont e
 intervalle à 95 %, le trait le score du meilleur autre joueur de 2015/16.
 
 **Ce qu'on en conclut.** Treize saisons consécutives, de 2008/09 à 2020/21, passent
-au-dessus d'un niveau que personne d'autre n'atteint en 2015/16. Sept le font sans ambiguïté ; pour
+au-dessus d'un niveau que personne d'autre n'atteint en 2015/16. Six le font sans ambiguïté ; pour
 les autres, comme 2012/13 ou 2020/21, l'intervalle touche le trait. Son rôle change en
 route : à partir de 2014/15, il est le plus souvent davantage créateur que buteur.
 
@@ -227,7 +227,7 @@ marqué avec les mêmes tirs ; en orange ce qu'aurait marqué un tireur converti
 ses coéquipiers.
 
 **Ce qu'on en conclut.** 412 buts pour 266 attendus : aucune des 10 000 carrières simulées
-n'y arrive. Mais ses coéquipiers dépassent eux aussi le modèle, de 21 %, alors que leurs
+n'y arrive. Mais ses coéquipiers dépassent eux aussi le modèle, de 22 %, alors que leurs
 adversaires sont à −4 %. Le modèle sous-estime donc les occasions du Barça, ou le Barça
 recrute de bons finisseurs. En corrigeant de cet effet, l'excès tombe de 146 à 90 buts, et
 reste hors de portée du hasard.

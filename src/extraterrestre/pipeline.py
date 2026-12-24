@@ -66,7 +66,7 @@ def resultats() -> dict:
         "sans_passes_profondeur": dep.iloc[1].to_dict(),
         "rarete_selon_seuil": analyse.seuils_rarete(note).to_dict("records"),
         "series_courtes": analyse.series_courtes(table, matchs, pop).to_dict("records"),
-        "saisons_au_dessus_95": int((carriere["p_au_dessus"] >= 0.95).sum()),
+        "saisons_sans_ambiguite": int((carriere["bas"] > second["score"]).sum()),
         "population": len(pop),
         "premier": messi["joueur"], "score": float(messi["score"]),
         "pire_rang": int(messi["pire_rang"]),

@@ -165,7 +165,7 @@ def carriere(c: pd.DataFrame, meilleur_autre: float, minutes_min: int = 900):
                 (list(c.index).index(haut), c.loc[haut, "score"]), xytext=(0, 9),
                 textcoords="offset points", ha="center", fontweight="bold")
     n = int((c["score"] > meilleur_autre).sum())
-    sur = int((c["p_au_dessus"] >= 0.95).sum())
+    sur = int((c["bas"] > meilleur_autre).sum())
     _habiller(fig, f"{n} saisons de suite au-dessus du deuxième de 2015/16, dont {sur} sans ambiguïté",
               "Score de chaque saison de Liga de Messi (au moins 900 minutes publiées), placé sur l'échelle "
               "des joueurs de 2015/16 ; bande : intervalle à 95 %")

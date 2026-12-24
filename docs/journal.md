@@ -8,7 +8,7 @@
 | Retirer la Bundesliga | 34 matchs sur 306, vus en comptant les calendriers et non en lisant la documentation |
 | Exclure les coups de pied arrêtés de la création | sinon on récompense celui qui tire les corners |
 | Estimer la queue sans Messi | l'inclure reviendrait à lui demander de prouver sa propre normalité |
-| Donner deux chiffres de finition | les coéquipiers dépassent aussi leurs xG, de 21 % |
+| Donner deux chiffres de finition | les coéquipiers dépassent aussi leurs xG, de 22 % |
 | Garder les résultats défavorables dans le résumé | Coupe du monde, ballon touché et part d'équipe changent la conclusion |
 
 **Erreurs commises, et comment elles ont été vues**
