@@ -105,7 +105,7 @@ def puissance(r: dict, langue: str):
         fins.append(100 * g["rejet_ecart"].iloc[-1])
     for f, y in zip(formes, fins):
         t = f"ξ = {f:g}".replace("-", "−")
-        ax.text(3.05, y - (2.2 if f == 0.3 else 0), t if en else t.replace(".", ","), va="center", fontsize=9.5)
+        ax.text(3.05, y - (0.8 if f == 0.3 else 0), t if en else t.replace(".", ","), va="center", fontsize=9.5)
     ax.plot([0.95, 3], [5, 5], color=ENCRE2, linewidth=1, linestyle=":")
     ax.set_xlim(0.95, 3.35)
     ax.set_ylim(0, 100)
@@ -142,7 +142,8 @@ def predictions(r: dict, langue: str):
         for i, c, n in ((moi, BLEU, "Messi"), (lui, ORANGE, "Neymar")):
             j = p[p[ident] == i].iloc[0]
             ax.scatter(j[x], j[y], s=60, color=c, zorder=4)
-            ax.annotate(n, (j[x], j[y]), (-28, -4) if n == "Messi" else (0, 9), textcoords="offset points",
+            ax.annotate(n, (j[x], j[y]), (-28, -4) if n == "Messi" else (12, 9) if cle != "retour_moyenne" else (0, 9),
+                        textcoords="offset points",
                         ha="center", fontsize=9.5)
         ax.set_xlabel(noms[0])
         ax.set_ylabel(noms[1])

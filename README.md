@@ -24,13 +24,13 @@ football.
 
 ## En bref
 
-**Par match, l'un des deux meilleurs joueurs offensifs ; un extraterrestre, ce n'est pas démontré.**
+**Par 90 minutes jouées, l'un des deux meilleurs joueurs offensifs ; un extraterrestre, ce n'est pas démontré.**
 En 2015/16, Messi a le meilleur score de 751 joueurs, et ce rang ne doit presque rien au
 hasard. Mais le premier d'une population a toujours de l'avance, et la sienne n'est pas
 plus grande que celle qu'aurait couramment un premier ordinaire. Pour trancher, on a fixé
 les règles par écrit, puis regardé une seconde saison, 2017/18, chez un autre fournisseur
 de données : **il y est deuxième sur 937, derrière Neymar**, et aucune des quatre hypothèses
-annoncées n'est confirmée. Et tout cela vaut *par match* : par ballon touché, il n'est que
+annoncées n'est confirmée. Et tout cela vaut *par 90 minutes jouées* : par ballon touché, il n'est que
 12ᵉ en 2017/18.
 
 > **Ce qui a changé.** Une première version concluait « en club, oui ; en Coupe du monde,

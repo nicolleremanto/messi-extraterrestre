@@ -53,7 +53,7 @@ The post hoc group test rejects {szg_lo} to {szg_hi}% of the time, depending on 
 
 ## S6. Agreement between providers
 
-**Table S6.** Pearson correlation between StatsBomb and Wyscout values for the same {acc_n} midfielders and forwards at the 2018 World Cup (at least 180 minutes). StatsBomb values include carries, Wyscout values do not, as in the main analyses; this lowers the agreement for expected threat and progressions.
+**Table S6.** Pearson correlation between StatsBomb and Wyscout values for the same {acc_n} midfielders and forwards at the 2018 World Cup (at least 180 minutes). StatsBomb values include all recorded carries; Wyscout values include only annotated accelerations and won attacking duels, as in the main analyses. This difference may lower the agreement for expected threat and progressions.
 
 {t_accord}
 
@@ -69,6 +69,6 @@ The following were added after the 2017/18 results had been seen:
 2. the comparison of providers at the 2018 World Cup;
 3. the 2015/16 analysis without carries;
 4. the comparison with tests assuming an exponential tail (Table S2b);
-5. the analyses without Neymar, and the share of specifications placing Messi in the top two, both suggested by an internal review.
+5. the analyses without Neymar, and the share of specifications placing Messi in the top two, both suggested by an internal review, as were the league tests at a 10% tail (the code published with the protocol used 20%).
 
 The protocol was written after the 2015/16 results and both StatsBomb World Cups had been analysed, and says so. The rarity estimate of an earlier version of this project, which extrapolated the tail of the other players without testing the leader's gap, is superseded by the present analysis.

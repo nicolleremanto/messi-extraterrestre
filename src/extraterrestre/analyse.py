@@ -249,6 +249,9 @@ def conversion(tirs_etiquetes: pd.DataFrame) -> pd.DataFrame:
     g = tirs_etiquetes.groupby("camp").agg(tirs=("xg", "size"), xg=("xg", "sum"),
                                            buts=("reussi", "sum"))
     g["ratio"] = g["buts"] / g["xg"]
+    # Intervalle à 95 % en supposant des buts de Poisson.
+    demi = 1.96 * np.sqrt(g["buts"]) / g["xg"]
+    g["bas"], g["haut"] = g["ratio"] - demi, g["ratio"] + demi
     return g.loc[["Messi", "coéquipiers", "adversaires"]]
 
 

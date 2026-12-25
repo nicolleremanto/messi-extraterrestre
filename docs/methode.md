@@ -105,6 +105,6 @@ joué ; un seul de ses matchs, en 2007/08, manque à la source.
 
 ## La seconde saison
 
-Le [protocole](protocole.md) a été publié avant tout calcul par joueur sur 2017/18. Aucune des quatre hypothèses n'y est
+Le [protocole](protocole.md) a été publié avant tout calcul de score, de rang ou de classement sur 2017/18. Aucune des quatre hypothèses n'y est
 confirmée. La méthode, les calibrages, les écarts au protocole et tous les tableaux sont dans
 [l'article](../article/manuscript.md) et son [supplément](../article/supplement.md).
