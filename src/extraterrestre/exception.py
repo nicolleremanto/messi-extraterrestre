@@ -81,7 +81,7 @@ def ecarts_groupe(exces: np.ndarray, taille_max: int = 5) -> np.ndarray:
 
 
 def tester_groupe(scores: np.ndarray, part: float = 0.10, taille_max: int = 5,
-                  tirages: int = 4000, graine: int = config.GRAINE) -> dict:
+                  tirages: int = 40_000, graine: int = config.GRAINE) -> dict:
     """Un petit groupe de tête est-il détaché du reste ? La taille du groupe est inconnue.
 
     Deux joueurs hors norme se masquent l'un l'autre dans le test du premier. On cherche donc
@@ -101,6 +101,15 @@ def tester_groupe(scores: np.ndarray, part: float = 0.10, taille_max: int = 5,
     rangs = (tirages + 1 - stats.rankdata(g0, axis=0, method="min")) / tirages
     return {"p_par_taille": p.tolist(), "taille": int(p.argmin()) + 1, "forme": forme, "k": k,
             "p_corrige": float((1 + (rangs.min(axis=1) <= p.min()).sum()) / (tirages + 1))}
+
+
+def calibrer_groupe(formes=(-0.3, -0.15, 0.0, 0.15, 0.3), k: int = 75, essais: int = 1000,
+                    tirages: int = 400, graine: int = config.GRAINE) -> dict:
+    """Taille du test du groupe : part de rejets dans des populations sans aucune anomalie."""
+    rng = np.random.default_rng(graine)
+    return {f"{f:g}": float(np.mean([
+        tester_groupe(np.r_[0.0, e], k / (k + 1), tirages=tirages, graine=i)["p_corrige"] < 0.05
+        for i, e in enumerate(tirer(np.full(essais, f), (essais, k), rng))])) for f in formes}
 
 
 def calibrer(formes=(-0.3, -0.15, 0.0, 0.15, 0.3), k: int = 75, multiple=(1.0, 1.5, 2.0, 3.0),
@@ -234,9 +243,9 @@ def retrecir(table: pd.DataFrame, pop: pd.DataFrame) -> dict:
 
     Le bruit vient des écarts match à match ; l'a priori est normal, centré sur la moyenne de
     la population. Le même facteur s'applique à tous. Deux versions plus fines (un facteur par
-    joueur ; une loi multivariée sur les neuf mesures) ont été essayées puis écartées : en
-    prédisant une moitié de saison par l'autre, elles se trompent davantage sur les meilleurs,
-    qu'elles ramènent trop vers le centre.
+    joueur ; une loi multivariée sur les neuf mesures) ont été essayées puis écartées, car elles
+    prédisent moins bien une moitié de saison par l'autre. validation.retrecissement refait la
+    comparaison pour la première ; le code de la seconde n'a pas été gardé.
     """
     noms = list(MESURES)
     r = pop[[f"{m}_90" for m in noms]]
@@ -286,6 +295,16 @@ def prediction(x: np.ndarray, y: np.ndarray, x0: float, y0: float, poids=None) -
             "p_bas": float(stats.t.cdf(t, ddl))}
 
 
+def intervalle_forme(scores, part: float = 0.10, tirages: int = 20_000,
+                     graine: int = config.GRAINE) -> list[float]:
+    """Intervalle à 95 % de la forme de la queue (bootstrap paramétrique de base)."""
+    s = np.sort(np.asarray(scores, dtype=float))
+    k = int(round(part * len(s)))
+    f = float(ajuster(s[-k:] - s[-k - 1]))
+    t = ajuster(tirer(np.full(tirages, f), (tirages, k), np.random.default_rng(graine)))
+    return np.quantile(2 * f - t, [0.025, 0.975]).tolist()
+
+
 def tester_exponentiel(scores, part: float = 0.10, tirages: int = 20_000,
                        graine: int = config.GRAINE) -> dict:
     """Rapport « r plus grands dépassements / somme des autres », sous une queue exponentielle.
@@ -302,7 +321,9 @@ def tester_exponentiel(scores, part: float = 0.10, tirages: int = 20_000,
     for r in (1, 2):
         t = x[:, :r].sum(axis=1) / x[:, r:].sum(axis=1)
         p[str(r)] = float((1 + (t[1:] >= t[0]).sum()) / (1 + tirages))
-    return {"k": k, "p_premier": p["1"], "p_paire": p["2"]}
+    _, g = statistiques(x)
+    return {"k": k, "p_premier": p["1"], "p_paire": p["2"],
+            "p_ecart": float((1 + (g[1:] >= g[0]).sum()) / (1 + tirages))}
 
 
 def calibrer_exponentiel(formes=(-0.3, -0.15, 0.0, 0.15, 0.3), k: int = 75, essais: int = 20_000,

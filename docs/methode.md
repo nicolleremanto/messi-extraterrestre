@@ -67,7 +67,7 @@ en profondeur, où Messi est à 12 écarts-types, fournit 1,0 des 1,36 point d'a
 | Score de Messi / Neymar | 4,69 / 3,33 | 3,72 / 3,32 |
 | Devant Neymar après rééchantillonnage | 99 % | 79 % |
 | Pondérations gagnées | 98 % | 87 % |
-| Joueurs attendus à ce niveau | 0,09 | 0,23 |
+| p du test calibré | 0,29 | 0,58 |
 
 Fallait-il retirer cette mesure ? Non : la passe qui casse une défense est bien un talent, et retirer après coup la mesure qui avantage
 un joueur est aussi arbitraire que de l'ajouter. Mais l'ampleur de l'écart dépend d'elle, et le lecteur doit le savoir. Le score principal est donc
@@ -84,8 +84,8 @@ et 2020/21 seulement à 63 %.
 
 **Finition.** Simulation tir par tir. La première version concluait à +146 buts tous dus à Messi. Le contrôle sur ses
 coéquipiers (buts / xG de 1,22) et ses adversaires (0,96) a montré que le modèle se trompe sur le Barça en général. La version
-publiée donne les deux chiffres. Le facteur correctif est traité comme connu, alors qu'il est lui-même estimé ; il
-faudrait qu'il atteigne 1,55 pour effacer l'excès.
+publiée donne les deux chiffres. La simulation traite le facteur correctif comme connu. Il est estimé sur
+833 buts : intervalle à 95 % de 1,13 à 1,30 en supposant des buts de Poisson, loin du 1,55 qui effacerait l'excès.
 
 ## 5. Ce qui contredit la thèse
 

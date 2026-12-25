@@ -9,7 +9,7 @@ import time
 
 import pandas as pd
 
-from . import analyse, collect, config, features, parse, quality, replique, robustesse, wyscout, xt
+from . import analyse, collect, config, features, parse, quality, replique, robustesse, validation, wyscout, xt
 
 ETAPES = ["collecte", "parsing", "tables", "qualite", "resultats", "robustesse", "figures",
           "wyscout", "article"]
@@ -129,6 +129,7 @@ def main(arguments=None) -> int:
         elif etape == "wyscout":
             wyscout.preparer()
             replique.sans_conduites()
+            validation.minutes()
         elif etape == "article":
             from . import viz_article
             replique.tout()

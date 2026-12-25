@@ -115,102 +115,109 @@
   "groupe": {
    "0.05": {
     "p_par_taille": [
-     0.3369157710572357,
-     0.2864283929017746,
-     0.7348162959260185,
-     0.8942764308922769,
-     0.6525868532866783
+     0.3281667958301043,
+     0.2808679783005425,
+     0.7357066073348166,
+     0.8800279993000175,
+     0.6663833404164896
     ],
     "taille": 2,
     "forme": 0.2099071716650871,
     "k": 38,
-    "p_corrige": 0.7483129217695577
+    "p_corrige": 0.7376065598360041
    },
    "0.1": {
     "p_par_taille": [
-     0.28592851787053236,
-     0.23994001499625095,
-     0.7010747313171707,
-     0.8650337415646089,
-     0.6388402899275181
+     0.29351766205844854,
+     0.24174395640108998,
+     0.7064573385665358,
+     0.8694282642933927,
+     0.6317342066448339
     ],
     "taille": 2,
     "forme": 0.1912532707195682,
     "k": 75,
-    "p_corrige": 0.6748312921769558
+    "p_corrige": 0.6836829079273018
    },
    "0.2": {
     "p_par_taille": [
-     0.09597600599850037,
-     0.09647588102974257,
-     0.5811047238190452,
-     0.8062984253936516,
-     0.5103724068982755
+     0.10567235819104523,
+     0.09454763630909227,
+     0.5852603684907878,
+     0.8105297367565811,
+     0.5199870003249919
     ],
-    "taille": 1,
+    "taille": 2,
     "forme": 0.005632163643641386,
     "k": 150,
-    "p_corrige": 0.3616595851037241
+    "p_corrige": 0.35309117272068197
    }
   },
   "groupe_sans_profondeur": {
    "0.05": {
     "p_par_taille": [
-     0.5833541614596351,
-     0.2179455136215946,
-     0.377405648587853,
-     0.5821044738815296,
-     0.31092226943264184
+     0.5797355066123346,
+     0.21419464513387165,
+     0.3766905827354316,
+     0.5676858078548036,
+     0.3248418789530262
     ],
     "taille": 2,
     "forme": 0.12854061915072612,
     "k": 38,
-    "p_corrige": 0.6350912271932017
+    "p_corrige": 0.624134396640084
    },
    "0.1": {
     "p_par_taille": [
-     0.5796050987253186,
-     0.20819795051237192,
-     0.36740814796300925,
-     0.5708572856785804,
-     0.32916770807298174
+     0.582910427239319,
+     0.21136971575710609,
+     0.37526561835954103,
+     0.5758106047348817,
+     0.325316867078323
     ],
     "taille": 2,
     "forme": 0.12762362331793464,
     "k": 75,
-    "p_corrige": 0.6248437890527369
+    "p_corrige": 0.6301842453938652
    },
    "0.2": {
     "p_par_taille": [
-     0.43414146463384157,
-     0.1042239440139965,
-     0.26768307923019247,
-     0.4783804048987753,
-     0.23119220194951262
+     0.4312392190195245,
+     0.10287242818929526,
+     0.2592435189120272,
+     0.4829129271768206,
+     0.232019199520012
     ],
     "taille": 2,
     "forme": -0.009417267908688576,
     "k": 150,
-    "p_corrige": 0.38615346163459136
+    "p_corrige": 0.3797155071123222
    }
   },
   "exponentiel": {
    "0.05": {
     "k": 38,
     "p_premier": 0.09844507774611269,
-    "p_paire": 0.12589370531473426
+    "p_paire": 0.12589370531473426,
+    "p_ecart": 0.11289435528223589
    },
    "0.1": {
     "k": 75,
     "p_premier": 0.04329783510824459,
-    "p_paire": 0.04499775011249438
+    "p_paire": 0.04499775011249438,
+    "p_ecart": 0.07529623518824059
    },
    "0.2": {
     "k": 150,
     "p_premier": 0.04544772761361932,
-    "p_paire": 0.048947552622368884
+    "p_paire": 0.048947552622368884,
+    "p_ecart": 0.07569621518924054
    }
   },
+  "forme_ic": [
+   -0.04525257093617799,
+   0.4994231365682552
+  ],
   "scores": [
    4.6863,
    3.3289,
@@ -979,6 +986,7 @@
     "mesure": "buts",
     "premier_id": 3672,
     "premier": "Zlatan Ibrahimović",
+    "queue": 0.1,
     "hauteur": 5.286626070171413,
     "ecart": 0.23870061552934477,
     "forme": 0.19312302095752942,
@@ -992,6 +1000,7 @@
     "mesure": "xg",
     "premier_id": 19677,
     "premier": "Karim Benzema",
+    "queue": 0.1,
     "hauteur": 4.191835716265702,
     "ecart": 0.8782424812786465,
     "forme": -0.3375909473566492,
@@ -1005,6 +1014,7 @@
     "mesure": "tirs",
     "premier_id": 5207,
     "premier": "Cristiano Ronaldo dos Santos Aveiro",
+    "queue": 0.1,
     "hauteur": 5.42470802221776,
     "ecart": 1.2930230856994265,
     "forme": 0.10863328005964945,
@@ -1018,6 +1028,7 @@
     "mesure": "xa",
     "premier_id": 2995,
     "premier": "Ángel Fabián Di María Hernández",
+    "queue": 0.1,
     "hauteur": 4.128816162163265,
     "ecart": 0.036163527181937306,
     "forme": 0.07735695327720382,
@@ -1031,6 +1042,7 @@
     "mesure": "passes_cles",
     "premier_id": 5695,
     "premier": "James David Rodríguez Rubio",
+    "queue": 0.1,
     "hauteur": 3.4503265844528497,
     "ecart": 0.3658789522528788,
     "forme": 0.059042825530653875,
@@ -1044,6 +1056,7 @@
     "mesure": "passes_profondeur",
     "premier_id": 5503,
     "premier": "Lionel Andrés Messi Cuccittini",
+    "queue": 0.1,
     "hauteur": 11.560348818900398,
     "ecart": 3.5827010034757913,
     "forme": 0.296949498073267,
@@ -1057,6 +1070,7 @@
     "mesure": "xt",
     "premier_id": 4320,
     "premier": "Neymar da Silva Santos Junior",
+    "queue": 0.1,
     "hauteur": 4.083370611348377,
     "ecart": 0.21474925007692167,
     "forme": -0.1102675702747904,
@@ -1070,6 +1084,7 @@
     "mesure": "progressions",
     "premier_id": 5503,
     "premier": "Lionel Andrés Messi Cuccittini",
+    "queue": 0.1,
     "hauteur": 4.083543625598613,
     "ecart": 0.2801995989052119,
     "forme": -0.1026029367936463,
@@ -1083,6 +1098,7 @@
     "mesure": "dribbles",
     "premier_id": 5503,
     "premier": "Lionel Andrés Messi Cuccittini",
+    "queue": 0.1,
     "hauteur": 5.948769091178806,
     "ecart": 1.1257312569100824,
     "forme": 0.1547169072169321,
@@ -1096,6 +1112,21 @@
     "mesure": "score",
     "premier_id": 5503,
     "premier": "Lionel Andrés Messi Cuccittini",
+    "queue": 0.1,
+    "hauteur": 6.51004702563496,
+    "ecart": 2.360817497906209,
+    "forme": 0.44165793658131136,
+    "k": 19,
+    "n": 191,
+    "p_hauteur": 0.5186203449137715,
+    "p_ecart": 0.509372656835791
+   },
+   {
+    "population": "Liga",
+    "mesure": "score",
+    "premier_id": 5503,
+    "premier": "Lionel Andrés Messi Cuccittini",
+    "queue": 0.2,
     "hauteur": 7.54211581911432,
     "ecart": 2.5068580032768573,
     "forme": 0.23201544981844724,
@@ -1109,6 +1140,21 @@
     "mesure": "score",
     "premier_id": 2995,
     "premier": "Ángel Fabián Di María Hernández",
+    "queue": 0.1,
+    "hauteur": 3.8989961809324525,
+    "ecart": 0.05434542057445703,
+    "forme": 0.3074635208169956,
+    "k": 18,
+    "n": 185,
+    "p_hauteur": 0.7655586103474131,
+    "p_ecart": 0.9747563109222694
+   },
+   {
+    "population": "Ligue 1",
+    "mesure": "score",
+    "premier_id": 2995,
+    "premier": "Ángel Fabián Di María Hernández",
+    "queue": 0.2,
     "hauteur": 5.284244275001295,
     "ecart": 0.0654256297845237,
     "forme": 0.29140409535541356,
@@ -1122,6 +1168,21 @@
     "mesure": "score",
     "premier_id": 3385,
     "premier": "Alexis Alejandro Sánchez Sánchez",
+    "queue": 0.1,
+    "hauteur": 4.121408643153446,
+    "ecart": 1.3441686741034782,
+    "forme": -0.1564433339979674,
+    "k": 18,
+    "n": 184,
+    "p_hauteur": 0.28742814296425895,
+    "p_ecart": 0.2411897025743564
+   },
+   {
+    "population": "Premier League",
+    "mesure": "score",
+    "premier_id": 3385,
+    "premier": "Alexis Alejandro Sánchez Sánchez",
+    "queue": 0.2,
     "hauteur": 4.2804239737888725,
     "ecart": 1.1401246214826302,
     "forme": -0.2492869434556182,
@@ -1135,6 +1196,21 @@
     "mesure": "score",
     "premier_id": 5630,
     "premier": "Dries Mertens",
+    "queue": 0.1,
+    "hauteur": 3.8208900463880937,
+    "ecart": 0.1399587165069935,
+    "forme": -0.3896868958628166,
+    "k": 19,
+    "n": 191,
+    "p_hauteur": 0.17720569857535617,
+    "p_ecart": 0.7210697325668582
+   },
+   {
+    "population": "Serie A",
+    "mesure": "score",
+    "premier_id": 5630,
+    "premier": "Dries Mertens",
+    "queue": 0.2,
     "hauteur": 4.297137868237475,
     "ecart": 0.13221582736352236,
     "forme": -0.20162071219805666,
@@ -1157,96 +1233,117 @@
   },
   "multivers": {
    "variantes": 111132,
+   "classements": 37044,
    "premier": 0.44285174387215204,
+   "deux_premiers": 0.5568783068783069,
    "significatif": 0.02895655616744052,
    "rang_median": 2.0,
    "unite": {
     "100 ballons": {
      "premier": 0.2585034013605442,
+     "deux_premiers": 0.3535795270489148,
      "significatif": 0.04149119965446496
     },
     "90 minutes": {
      "premier": 0.9156138645934564,
+     "deux_premiers": 0.9752996436669906,
      "significatif": 0.04060036713097938
     },
     "part de l'équipe": {
      "premier": 0.15443796566245546,
+     "deux_premiers": 0.34175574991901525,
      "significatif": 0.004778101716877227
     }
    },
    "transformation": {
     "aucune": {
      "premier": 0.4576719576719577,
+     "deux_premiers": 0.5754778101716878,
      "significatif": 0.029352481733434115
     },
     "racine": {
      "premier": 0.4280315300723464,
+     "deux_premiers": 0.5382788035849261,
      "significatif": 0.028560630601446927
     }
    },
    "population": {
     "attaquant": {
      "premier": 0.43853255587949463,
+     "deux_premiers": 0.5523971493359249,
      "significatif": 0.007288629737609329
     },
     "attaquant+milieu": {
      "premier": 0.4420149011985747,
+     "deux_premiers": 0.5551506316812439,
      "significatif": 0.01865349314328906
     },
     "attaquant+milieu+défenseur": {
      "premier": 0.4480077745383868,
+     "deux_premiers": 0.5630871396177518,
      "significatif": 0.06092754562142317
     }
    },
    "minutes": {
     "600": {
      "premier": 0.41852931648850017,
+     "deux_premiers": 0.533284742468416,
      "significatif": 0.025078285282366913
     },
     "900": {
      "premier": 0.4451733074182054,
+     "deux_premiers": 0.5604146420472951,
      "significatif": 0.02675197062952165
     },
     "1350": {
      "premier": 0.46485260770975056,
+     "deux_premiers": 0.5769355361192096,
      "significatif": 0.035039412590433
     }
    },
    "cadre": {
     "championnat": {
      "premier": 0.401090594968146,
+     "deux_premiers": 0.5187344779181514,
      "significatif": 0.024601374941510996
     },
     "ensemble": {
      "premier": 0.4846128927761581,
+     "deux_premiers": 0.5950221358384624,
      "significatif": 0.033311737393370046
     }
    },
    "queue": {
     "0.05": {
      "premier": 0.44285174387215204,
+     "deux_premiers": 0.5568783068783069,
      "significatif": 0.009880142533203757
     },
     "0.1": {
      "premier": 0.44285174387215204,
+     "deux_premiers": 0.5568783068783069,
      "significatif": 0.01395637620127416
     },
     "0.2": {
      "premier": 0.44285174387215204,
+     "deux_premiers": 0.5568783068783069,
      "significatif": 0.06303314976784365
     }
    },
    "profondeur": {
     "False": {
      "premier": 0.28565129755605945,
+     "deux_premiers": 0.3728898966994205,
      "significatif": 0.0018686486940455195
     },
     "True": {
      "premier": 0.5607520786092215,
+     "deux_premiers": 0.6948696145124716,
      "significatif": 0.04927248677248677
     }
    }
-  }
+  },
+  "rang_par_ballon": 2
  },
  "wyscout_2017_18": {
   "n": 937,
@@ -1364,102 +1461,109 @@
   "groupe": {
    "0.05": {
     "p_par_taille": [
-     0.4931267183204199,
-     0.010497375656085979,
-     0.6863284178955261,
-     0.9980004998750313,
-     0.870532366908273
+     0.4929876753081173,
+     0.010724731881702957,
+     0.692332691682708,
+     0.9978750531236719,
+     0.8597785055373616
     ],
     "taille": 2,
     "forme": 0.03295377900654484,
     "k": 47,
-    "p_corrige": 0.04573856535866033
+    "p_corrige": 0.046523836904077395
    },
    "0.1": {
     "p_par_taille": [
-     0.5106223444138965,
-     0.006748312921769558,
-     0.7103224193951512,
-     0.9985003749062734,
-     0.8477880529867533
+     0.5108372290692733,
+     0.007999800004999875,
+     0.7054823629409265,
+     0.9975000624984376,
+     0.8625784355391115
     ],
     "taille": 2,
     "forme": 0.05967042502896658,
     "k": 94,
-    "p_corrige": 0.029742564358910272
+    "p_corrige": 0.03559911002224944
    },
    "0.2": {
     "p_par_taille": [
-     0.46838290427393153,
-     0.004498875281179705,
-     0.6998250437390653,
-     0.9992501874531368,
-     0.8560359910022495
+     0.47513812154696133,
+     0.003774905627359316,
+     0.6898077548061299,
+     0.9977250568735782,
+     0.854753631159221
     ],
     "taille": 2,
     "forme": 0.01900238774988372,
     "k": 187,
-    "p_corrige": 0.019745063734066485
+    "p_corrige": 0.017549561260968474
    }
   },
   "groupe_sans_profondeur": {
    "0.05": {
     "p_par_taille": [
-     0.5023744063984004,
-     0.007748062984253936,
-     0.6040989752561859,
-     0.9370157460634841,
-     0.20244938765308673
+     0.5030374240643984,
+     0.008374790630234243,
+     0.6068348291292718,
+     0.9358266043348916,
+     0.20696982575435613
     ],
     "taille": 2,
     "forme": -0.05061861753317398,
     "k": 47,
-    "p_corrige": 0.03399150212446888
+    "p_corrige": 0.03649908752281193
    },
    "0.1": {
     "p_par_taille": [
-     0.6228442889277681,
-     0.013496625843539115,
-     0.6893276680829793,
-     0.9432641839540115,
-     0.2571857035741065
+     0.6260093497662559,
+     0.015949601259968502,
+     0.6849578760530987,
+     0.9478013049673758,
+     0.2672433189170271
     ],
     "taille": 2,
     "forme": 0.0858543737390749,
     "k": 94,
-    "p_corrige": 0.057485628592851785
+    "p_corrige": 0.0684732881677958
    },
    "0.2": {
     "p_par_taille": [
-     0.5668582854286428,
-     0.006498375406148463,
-     0.6615846038490377,
-     0.9367658085478631,
-     0.2264433891527118
+     0.5655608609784756,
+     0.006049848753781156,
+     0.6528586785330367,
+     0.9400514987125322,
+     0.2268193295167621
     ],
     "taille": 2,
     "forme": 0.009387907917911775,
     "k": 187,
-    "p_corrige": 0.02799300174956261
+    "p_corrige": 0.027849303767405815
    }
   },
   "exponentiel": {
    "0.05": {
     "k": 47,
     "p_premier": 0.058647067646617666,
-    "p_paire": 0.01079946002699865
+    "p_paire": 0.01079946002699865,
+    "p_ecart": 0.4654267286635668
    },
    "0.1": {
     "k": 94,
     "p_premier": 0.041997900104994754,
-    "p_paire": 0.006849657517124144
+    "p_paire": 0.006849657517124144,
+    "p_ecart": 0.4469276536173191
    },
    "0.2": {
     "k": 187,
     "p_premier": 0.04574771261436928,
-    "p_paire": 0.011049447527623619
+    "p_paire": 0.011049447527623619,
+    "p_ecart": 0.44747762611869407
    }
   },
+  "forme_ic": [
+   -0.14988621943140265,
+   0.31942491398051726
+  ],
   "scores": [
    4.7047,
    4.2953,
@@ -2414,6 +2518,7 @@
     "mesure": "buts",
     "premier_id": 3359,
     "premier": "L. Messi",
+    "queue": 0.1,
     "hauteur": 3.7680125319919138,
     "ecart": 0.020011582408257737,
     "forme": -0.10086508619539059,
@@ -2427,6 +2532,7 @@
     "mesure": "xg",
     "premier_id": 3322,
     "premier": "Cristiano Ronaldo",
+    "queue": 0.1,
     "hauteur": 7.216737050597547,
     "ecart": 1.2069781260134562,
     "forme": 0.18617695858205963,
@@ -2440,6 +2546,7 @@
     "mesure": "tirs",
     "premier_id": 3322,
     "premier": "Cristiano Ronaldo",
+    "queue": 0.1,
     "hauteur": 7.948506469316491,
     "ecart": 1.7794725306711265,
     "forme": 0.2102913392475434,
@@ -2453,6 +2560,7 @@
     "mesure": "xa",
     "premier_id": 14732,
     "premier": "T. Müller",
+    "queue": 0.1,
     "hauteur": 4.70346041217365,
     "ecart": 0.14313562352020281,
     "forme": 0.020090895591711178,
@@ -2466,6 +2574,7 @@
     "mesure": "passes_cles",
     "premier_id": 40810,
     "premier": "Neymar",
+    "queue": 0.1,
     "hauteur": 5.326770104259681,
     "ecart": 0.8474049300744202,
     "forme": 0.08077743224917011,
@@ -2479,6 +2588,7 @@
     "mesure": "passes_profondeur",
     "premier_id": 40810,
     "premier": "Neymar",
+    "queue": 0.1,
     "hauteur": 5.609422544151692,
     "ecart": 0.6066797232109966,
     "forme": 0.10338676407782832,
@@ -2492,6 +2602,7 @@
     "mesure": "xt",
     "premier_id": 40810,
     "premier": "Neymar",
+    "queue": 0.1,
     "hauteur": 4.006078440964259,
     "ecart": 0.6069189339633424,
     "forme": -0.17450428571459442,
@@ -2505,6 +2616,7 @@
     "mesure": "progressions",
     "premier_id": 40810,
     "premier": "Neymar",
+    "queue": 0.1,
     "hauteur": 5.418710182184491,
     "ecart": 1.5588615032298259,
     "forme": 0.019966535287327725,
@@ -2518,6 +2630,7 @@
     "mesure": "dribbles",
     "premier_id": 40810,
     "premier": "Neymar",
+    "queue": 0.1,
     "hauteur": 5.876819232620675,
     "ecart": 1.0458953733721583,
     "forme": 0.00819577501443236,
@@ -2531,6 +2644,21 @@
     "mesure": "score",
     "premier_id": 231139,
     "premier": "K. Coman",
+    "queue": 0.1,
+    "hauteur": 2.7150973032767207,
+    "ecart": 0.7380173304450602,
+    "forme": -0.9649963183423695,
+    "k": 17,
+    "n": 171,
+    "p_hauteur": 0.03399150212446888,
+    "p_ecart": 0.005998500374906273
+   },
+   {
+    "population": "Bundesliga",
+    "mesure": "score",
+    "premier_id": 231139,
+    "premier": "K. Coman",
+    "queue": 0.2,
     "hauteur": 3.0072756858536134,
     "ecart": 0.5956706979893936,
     "forme": -0.4266015764786175,
@@ -2544,6 +2672,21 @@
     "mesure": "score",
     "premier_id": 3359,
     "premier": "L. Messi",
+    "queue": 0.1,
+    "hauteur": 5.776866336609533,
+    "ecart": 3.626175415199253,
+    "forme": 0.0021953222074724277,
+    "k": 20,
+    "n": 195,
+    "p_hauteur": 0.2026993251687078,
+    "p_ecart": 0.11747063234191452
+   },
+   {
+    "population": "Liga",
+    "mesure": "score",
+    "premier_id": 3359,
+    "premier": "L. Messi",
+    "queue": 0.2,
     "hauteur": 7.054924796975139,
     "ecart": 4.048711926258615,
     "forme": 0.18641317016744852,
@@ -2557,6 +2700,21 @@
     "mesure": "score",
     "premier_id": 40810,
     "premier": "Neymar",
+    "queue": 0.1,
+    "hauteur": 8.51517700073904,
+    "ecart": 5.691855234625959,
+    "forme": 0.3752120394786047,
+    "k": 19,
+    "n": 194,
+    "p_hauteur": 0.3079230192451887,
+    "p_ecart": 0.2221944513871532
+   },
+   {
+    "population": "Ligue 1",
+    "mesure": "score",
+    "premier_id": 40810,
+    "premier": "Neymar",
+    "queue": 0.2,
     "hauteur": 9.08835803909175,
     "ecart": 5.536507480020058,
     "forme": 0.2924586125341786,
@@ -2570,6 +2728,21 @@
     "mesure": "score",
     "premier_id": 38021,
     "premier": "K. De Bruyne",
+    "queue": 0.1,
+    "hauteur": 2.7797761928804334,
+    "ecart": 0.13893988368003077,
+    "forme": -0.5301020022347616,
+    "k": 19,
+    "n": 189,
+    "p_hauteur": 0.36715821044738817,
+    "p_ecart": 0.6323419145213697
+   },
+   {
+    "population": "Premier League",
+    "mesure": "score",
+    "premier_id": 38021,
+    "premier": "K. De Bruyne",
+    "queue": 0.2,
     "hauteur": 3.316912501061902,
     "ecart": 0.12880136289982613,
     "forme": -0.1715087199052978,
@@ -2583,6 +2756,21 @@
     "mesure": "score",
     "premier_id": 40806,
     "premier": "Felipe Anderson",
+    "queue": 0.1,
+    "hauteur": 3.347862616737703,
+    "ecart": 0.47466038086363826,
+    "forme": 0.18518189242279326,
+    "k": 19,
+    "n": 188,
+    "p_hauteur": 0.8237940514871283,
+    "p_ecart": 0.7618095476130967
+   },
+   {
+    "population": "Serie A",
+    "mesure": "score",
+    "premier_id": 40806,
+    "premier": "Felipe Anderson",
+    "queue": 0.2,
     "hauteur": 3.506439538476565,
     "ecart": 0.3803393061536103,
     "forme": -0.16277916626357802,
@@ -2605,96 +2793,315 @@
   },
   "multivers": {
    "variantes": 111132,
+   "classements": 37044,
    "premier": 0.11818378144908757,
+   "deux_premiers": 0.5472681135946442,
    "significatif": 0.0011067919231184538,
    "rang_median": 2.0,
    "unite": {
     "100 ballons": {
      "premier": 0.012228701004211208,
+     "deux_premiers": 0.04867184969225786,
      "significatif": 8.098477486232588e-05
     },
     "90 minutes": {
      "premier": 0.12123420796890184,
+     "deux_premiers": 1.0,
      "significatif": 0.0
     },
     "part de l'équipe": {
      "premier": 0.22108843537414966,
+     "deux_premiers": 0.5931324910916748,
      "significatif": 0.003239390994493035
     }
    },
    "transformation": {
     "aucune": {
      "premier": 0.09194471439369399,
+     "deux_premiers": 0.5273188640535579,
      "significatif": 0.0003779289493575208
     },
     "racine": {
      "premier": 0.14442284850448114,
+     "deux_premiers": 0.5672173631357305,
      "significatif": 0.0018356548968793867
     }
    },
    "population": {
     "attaquant": {
      "premier": 0.18505021056041465,
+     "deux_premiers": 0.6289277615808228,
      "significatif": 0.001079796998164345
     },
     "attaquant+milieu": {
      "premier": 0.094185293164885,
+     "deux_premiers": 0.5133624878522838,
      "significatif": 0.0007828528236691503
     },
     "attaquant+milieu+défenseur": {
      "premier": 0.07531584062196307,
+     "deux_premiers": 0.49951409135082603,
      "significatif": 0.0014577259475218659
     }
    },
    "minutes": {
     "600": {
      "premier": 0.10260770975056689,
+     "deux_premiers": 0.5131195335276968,
      "significatif": 0.0006478781988986071
     },
     "900": {
      "premier": 0.11848072562358276,
+     "deux_premiers": 0.5406543569808876,
      "significatif": 0.0008368426735773675
     },
     "1350": {
      "premier": 0.13346290897311305,
+     "deux_premiers": 0.5880304502753483,
      "significatif": 0.0018356548968793867
     }
    },
    "cadre": {
     "championnat": {
      "premier": 0.12536443148688048,
+     "deux_premiers": 0.5438397581254724,
      "significatif": 0.0015657056473383005
     },
     "ensemble": {
      "premier": 0.11100313141129467,
+     "deux_premiers": 0.550696469063816,
      "significatif": 0.0006478781988986071
     }
    },
    "queue": {
     "0.05": {
      "premier": 0.11818378144908757,
+     "deux_premiers": 0.5472681135946442,
      "significatif": 0.00010797969981643452
     },
     "0.1": {
      "premier": 0.11818378144908757,
+     "deux_premiers": 0.5472681135946442,
      "significatif": 0.0002969441744951949
     },
     "0.2": {
      "premier": 0.11818378144908757,
+     "deux_premiers": 0.5472681135946442,
      "significatif": 0.0029154518950437317
     }
    },
    "profondeur": {
     "False": {
      "premier": 0.1089695137314185,
+     "deux_premiers": 0.5084404132023179,
      "significatif": 0.0011757789535567313
     },
     "True": {
      "premier": 0.12509448223733938,
+     "deux_premiers": 0.5763888888888888,
      "significatif": 0.0010550516502897454
     }
    }
+  },
+  "rang_par_ballon": 12
+ },
+ "calibration": [
+  {
+   "forme": -0.3,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.015,
+   "rejet_ecart": 0.045
+  },
+  {
+   "forme": -0.3,
+   "multiple": 1.5,
+   "rejet_hauteur": 0.2125,
+   "rejet_ecart": 0.6
+  },
+  {
+   "forme": -0.3,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.535,
+   "rejet_ecart": 0.8525
+  },
+  {
+   "forme": -0.3,
+   "multiple": 3.0,
+   "rejet_hauteur": 0.7675,
+   "rejet_ecart": 0.9525
+  },
+  {
+   "forme": -0.15,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.0225,
+   "rejet_ecart": 0.05
+  },
+  {
+   "forme": -0.15,
+   "multiple": 1.5,
+   "rejet_hauteur": 0.1425,
+   "rejet_ecart": 0.385
+  },
+  {
+   "forme": -0.15,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.33,
+   "rejet_ecart": 0.66
+  },
+  {
+   "forme": -0.15,
+   "multiple": 3.0,
+   "rejet_hauteur": 0.5975,
+   "rejet_ecart": 0.8475
+  },
+  {
+   "forme": 0.0,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.015,
+   "rejet_ecart": 0.0325
+  },
+  {
+   "forme": 0.0,
+   "multiple": 1.5,
+   "rejet_hauteur": 0.08,
+   "rejet_ecart": 0.2125
+  },
+  {
+   "forme": 0.0,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.1625,
+   "rejet_ecart": 0.36
+  },
+  {
+   "forme": 0.0,
+   "multiple": 3.0,
+   "rejet_hauteur": 0.2775,
+   "rejet_ecart": 0.4975
+  },
+  {
+   "forme": 0.15,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.01,
+   "rejet_ecart": 0.015
+  },
+  {
+   "forme": 0.15,
+   "multiple": 1.5,
+   "rejet_hauteur": 0.02,
+   "rejet_ecart": 0.06
+  },
+  {
+   "forme": 0.15,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.035,
+   "rejet_ecart": 0.115
+  },
+  {
+   "forme": 0.15,
+   "multiple": 3.0,
+   "rejet_hauteur": 0.06,
+   "rejet_ecart": 0.16
+  },
+  {
+   "forme": 0.3,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.0,
+   "rejet_ecart": 0.005
+  },
+  {
+   "forme": 0.3,
+   "multiple": 1.5,
+   "rejet_hauteur": 0.0025,
+   "rejet_ecart": 0.0175
+  },
+  {
+   "forme": 0.3,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.0,
+   "rejet_ecart": 0.015
+  },
+  {
+   "forme": 0.3,
+   "multiple": 3.0,
+   "rejet_hauteur": 0.005,
+   "rejet_ecart": 0.035
   }
+ ],
+ "calibration_groupe": {
+  "-0.3": 0.031,
+  "-0.15": 0.019,
+  "0": 0.023,
+  "0.15": 0.014,
+  "0.3": 0.002
+ },
+ "calibration_liberal": [
+  {
+   "forme": -0.3,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.0325,
+   "rejet_ecart": 0.07
+  },
+  {
+   "forme": -0.3,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.87,
+   "rejet_ecart": 0.9725
+  },
+  {
+   "forme": -0.15,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.03,
+   "rejet_ecart": 0.055
+  },
+  {
+   "forme": -0.15,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.815,
+   "rejet_ecart": 0.9525
+  },
+  {
+   "forme": 0.0,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.0625,
+   "rejet_ecart": 0.08
+  },
+  {
+   "forme": 0.0,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.6975,
+   "rejet_ecart": 0.815
+  },
+  {
+   "forme": 0.15,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.075,
+   "rejet_ecart": 0.1025
+  },
+  {
+   "forme": 0.15,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.56,
+   "rejet_ecart": 0.6625
+  },
+  {
+   "forme": 0.3,
+   "multiple": 1.0,
+   "rejet_hauteur": 0.0825,
+   "rejet_ecart": 0.0875
+  },
+  {
+   "forme": 0.3,
+   "multiple": 2.0,
+   "rejet_hauteur": 0.44,
+   "rejet_ecart": 0.5075
+  }
+ ],
+ "calibration_exponentiel": {
+  "-0.3": 0.0,
+  "-0.15": 0.0002,
+  "0": 0.05235,
+  "0.15": 0.27015,
+  "0.3": 0.541
  },
  "mondial_2018_wyscout": {
   "n": 115,
@@ -2707,6 +3114,18 @@
   "t": -1.3026996946907776,
   "p_haut": 0.902337049525636,
   "p_bas": 0.09766295047436399,
+  "sans_neymar": {
+   "n": 114,
+   "pente": 0.6293518404612647,
+   "r": 0.6229636610674969,
+   "attendu": 2.4157751312977602,
+   "bas": 1.1966333056454996,
+   "haut": 3.634916956950021,
+   "observe": 1.773916674763881,
+   "t": -1.043160219883215,
+   "p_haut": 0.8504397506830697,
+   "p_bas": 0.1495602493169303
+  },
   "points": [
    {
     "joueur_id": 54,
@@ -3533,6 +3952,18 @@
   "t": -2.151653124530825,
   "p_haut": 0.9827604316272821,
   "p_bas": 0.017239568372717902,
+  "sans_neymar": {
+   "n": 80,
+   "pente": 0.6775534112458552,
+   "r": 0.6451337911204065,
+   "attendu": 2.9561712708381305,
+   "bas": 1.494430405751137,
+   "haut": 4.417912135925124,
+   "observe": 1.796366020114087,
+   "t": -1.5796198484599069,
+   "p_haut": 0.9408795080483905,
+   "p_bas": 0.059120491951609545
+  },
   "points": [
    {
     "joueur_id": 2995,
@@ -4121,6 +4552,18 @@
   "t": 0.07494610553827297,
   "p_haut": 0.47030671655617584,
   "p_bas": 0.5296932834438242,
+  "sans_neymar": {
+   "n": 43,
+   "pente": 0.49687620457843373,
+   "r": 0.5867481457421668,
+   "attendu": 1.8691758462681107,
+   "bas": 0.38414373151495207,
+   "haut": 3.3542079610212694,
+   "observe": 1.8120602596089843,
+   "t": -0.07767324771159823,
+   "p_haut": 0.5307670966479809,
+   "p_bas": 0.4692329033520191
+  },
   "points": [
    {
     "joueur_id": 2988,
@@ -4450,6 +4893,18 @@
   "t": 0.8916230222861492,
   "p_haut": 0.18656823045862908,
   "p_bas": 0.8134317695413709,
+  "sans_neymar": {
+   "n": 397,
+   "pente": 0.8017366177722434,
+   "r": 0.7967969810084172,
+   "attendu": 3.7325095922939484,
+   "bas": 2.831771004394498,
+   "haut": 4.633248180193399,
+   "observe": 4.2953206627314096,
+   "t": 1.228413826422982,
+   "p_haut": 0.11001153228312495,
+   "p_bas": 0.889988467716875
+  },
   "points": [
    {
     "statsbomb": 5574,
@@ -6882,42 +7337,42 @@
   "groupe": {
    "0.05": {
     "p_par_taille": [
-     0.6503374156460885,
-     0.0664833791552112,
-     0.8517870532366908,
-     0.8345413646588353,
-     0.3789052736815796
+     0.6451838704032399,
+     0.06574835629109273,
+     0.8548786280342991,
+     0.8280042998925027,
+     0.3839154021149471
     ],
     "taille": 2,
     "forme": 0.28584894724936527,
     "k": 20,
-    "p_corrige": 0.2471882029492627
+    "p_corrige": 0.2491687707807305
    },
    "0.1": {
     "p_par_taille": [
-     0.6025993501624594,
-     0.052236940764808795,
-     0.8527868032991752,
-     0.820544863784054,
-     0.35691077230692325
+     0.6014599635009125,
+     0.049348766280842976,
+     0.8444788880277994,
+     0.8184295392615185,
+     0.365940851478713
     ],
     "taille": 2,
     "forme": 0.20641186959889768,
     "k": 40,
-    "p_corrige": 0.20194951262184455
+    "p_corrige": 0.19059523511912202
    },
    "0.2": {
     "p_par_taille": [
-     0.36440889777555613,
-     0.0069982504373906525,
-     0.7843039240189953,
-     0.7570607348162959,
-     0.2471882029492627
+     0.3736406589835254,
+     0.008174795630109248,
+     0.783630409239769,
+     0.7585060373490663,
+     0.2545186370340741
     ],
     "taille": 2,
     "forme": -0.046151798884884965,
     "k": 80,
-    "p_corrige": 0.030992251937015745
+    "p_corrige": 0.03577410564735881
    }
   }
  },
@@ -6967,195 +7422,26 @@
   "neymar": 1869.0414881833333
  },
  "grille_xt": "16 × 12",
- "calibration": [
-  {
-   "forme": -0.3,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.015,
-   "rejet_ecart": 0.045
-  },
-  {
-   "forme": -0.3,
-   "multiple": 1.5,
-   "rejet_hauteur": 0.2125,
-   "rejet_ecart": 0.6
-  },
-  {
-   "forme": -0.3,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.535,
-   "rejet_ecart": 0.8525
-  },
-  {
-   "forme": -0.3,
-   "multiple": 3.0,
-   "rejet_hauteur": 0.7675,
-   "rejet_ecart": 0.9525
-  },
-  {
-   "forme": -0.15,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.0225,
-   "rejet_ecart": 0.05
-  },
-  {
-   "forme": -0.15,
-   "multiple": 1.5,
-   "rejet_hauteur": 0.1425,
-   "rejet_ecart": 0.385
-  },
-  {
-   "forme": -0.15,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.33,
-   "rejet_ecart": 0.66
-  },
-  {
-   "forme": -0.15,
-   "multiple": 3.0,
-   "rejet_hauteur": 0.5975,
-   "rejet_ecart": 0.8475
-  },
-  {
-   "forme": 0.0,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.015,
-   "rejet_ecart": 0.0325
-  },
-  {
-   "forme": 0.0,
-   "multiple": 1.5,
-   "rejet_hauteur": 0.08,
-   "rejet_ecart": 0.2125
-  },
-  {
-   "forme": 0.0,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.1625,
-   "rejet_ecart": 0.36
-  },
-  {
-   "forme": 0.0,
-   "multiple": 3.0,
-   "rejet_hauteur": 0.2775,
-   "rejet_ecart": 0.4975
-  },
-  {
-   "forme": 0.15,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.01,
-   "rejet_ecart": 0.015
-  },
-  {
-   "forme": 0.15,
-   "multiple": 1.5,
-   "rejet_hauteur": 0.02,
-   "rejet_ecart": 0.06
-  },
-  {
-   "forme": 0.15,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.035,
-   "rejet_ecart": 0.115
-  },
-  {
-   "forme": 0.15,
-   "multiple": 3.0,
-   "rejet_hauteur": 0.06,
-   "rejet_ecart": 0.16
-  },
-  {
-   "forme": 0.3,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.0,
-   "rejet_ecart": 0.005
-  },
-  {
-   "forme": 0.3,
-   "multiple": 1.5,
-   "rejet_hauteur": 0.0025,
-   "rejet_ecart": 0.0175
-  },
-  {
-   "forme": 0.3,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.0,
-   "rejet_ecart": 0.015
-  },
-  {
-   "forme": 0.3,
-   "multiple": 3.0,
-   "rejet_hauteur": 0.005,
-   "rejet_ecart": 0.035
-  }
- ],
- "calibration_exponentiel": {
-  "-0.3": 0.0,
-  "-0.15": 0.0002,
-  "0": 0.05235,
-  "0.15": 0.27015,
-  "0.3": 0.541
+ "validation_minutes": {
+  "matchs": 150,
+  "n": 4153,
+  "erreur_moyenne": 1.2019868568906034,
+  "biais": 0.26136344409663703,
+  "r": 0.9938905309699352
  },
- "calibration_liberal": [
-  {
-   "forme": -0.3,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.0325,
-   "rejet_ecart": 0.07
+ "validation_retrecissement": {
+  "n": 718,
+  "brut": {
+   "tous": 0.1537034741228573,
+   "meilleurs": 0.40644839374228187
   },
-  {
-   "forme": -0.3,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.87,
-   "rejet_ecart": 0.9725
+  "commun": {
+   "tous": 0.13821182720303152,
+   "meilleurs": 0.35915925736992604
   },
-  {
-   "forme": -0.15,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.03,
-   "rejet_ecart": 0.055
-  },
-  {
-   "forme": -0.15,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.815,
-   "rejet_ecart": 0.9525
-  },
-  {
-   "forme": 0.0,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.0625,
-   "rejet_ecart": 0.08
-  },
-  {
-   "forme": 0.0,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.6975,
-   "rejet_ecart": 0.815
-  },
-  {
-   "forme": 0.15,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.075,
-   "rejet_ecart": 0.1025
-  },
-  {
-   "forme": 0.15,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.56,
-   "rejet_ecart": 0.6625
-  },
-  {
-   "forme": 0.3,
-   "multiple": 1.0,
-   "rejet_hauteur": 0.0825,
-   "rejet_ecart": 0.0875
-  },
-  {
-   "forme": 0.3,
-   "multiple": 2.0,
-   "rejet_hauteur": 0.44,
-   "rejet_ecart": 0.5075
+  "par_joueur": {
+   "tous": 0.14867007670950508,
+   "meilleurs": 0.6106977332616418
   }
- ]
+ }
 }

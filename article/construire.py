@@ -14,6 +14,7 @@ from pathlib import Path
 
 ICI = Path(__file__).parent
 RACINE = ICI.parent
+NOM_PART = "part de l'équipe"
 SAISONS = {"statsbomb_2015_16": "2015/16", "wyscout_2017_18": "2017/18"}
 ANGLAIS = {"buts": "goals", "xg": "expected goals", "tirs": "shots", "xa": "expected assists",
            "passes_cles": "key passes", "passes_profondeur": "through balls", "xt": "expected threat",
@@ -56,6 +57,9 @@ def valeurs(r: dict) -> dict:
     cal = {(c["forme"], c["multiple"]): 100 * c["rejet_ecart"] for c in r["calibration"]}
     unite = lambda x, u: f"{100 * x['multivers']['unite'][u]['premier']:.0f}"
     pct = lambda v: f"{100 * v:.1f}" if v < 0.1 else f"{100 * v:.0f}"
+    deux = lambda x, u: x["multivers"]["unite"][u]["deux_premiers"]
+    coman = {t["queue"]: t for t in b["temoins"] if t["population"] == "Bundesliga"}
+    ret = r["validation_retrecissement"]
     duo = [g["p_corrige"] for g in r["deux_saisons"]["groupe"].values()]
     return {
         "n1": a["n"], "n2": b["n"], "nmv": f"{a['multivers']['variantes']:,}",
@@ -81,6 +85,24 @@ def valeurs(r: dict) -> dict:
         "mv1_90": unite(a, "90 minutes"), "mv1_t": unite(a, "100 ballons"),
         "mv1_eq": unite(a, "part de l'équipe"),
         "sg1": pct(a["multivers"]["significatif"]), "sg2": pct(b["multivers"]["significatif"]),
+        "exg1": p(a["exponentiel"]["0.1"]["p_ecart"]), "exg1_05": p(a["exponentiel"]["0.05"]["p_ecart"]),
+        "exg1_20": p(a["exponentiel"]["0.2"]["p_ecart"]),
+        "t1": pct(a["multivers"]["deux_premiers"]), "t2": pct(b["multivers"]["deux_premiers"]),
+        "t2_90": f"{100 * deux(b, '90 minutes'):.0f}", "t2_t": f"{100 * deux(b, '100 ballons'):.0f}",
+        "t2_eq": f"{100 * deux(b, NOM_PART):.0f}", "rkt2": b["rang_par_ballon"],
+        "ncl": f"{a['multivers']['classements']:,}",
+        "coman10": p(coman[0.1]["p_ecart"]), "coman20": p(coman[0.2]["p_ecart"]),
+        "comank": coman[0.1]["k"], "comanxi": f"{coman[0.1]['forme']:.2f}".replace("-", "−"),
+        "wc18_b": f"{s18['bas']:.2f}", "wc18_h": f"{s18['haut']:.2f}",
+        "wc18_ps": p(s18["sans_neymar"]["p_bas"]), "h3_ps": p(m["sans_neymar"]["p_haut"]),
+        "h4_ps": p(w["sans_neymar"]["p_bas"]),
+        "szg_lo": f"{100 * min(r['calibration_groupe'].values()):.0f}",
+        "szg_hi": f"{100 * max(r['calibration_groupe'].values()):.0f}", "size15": f"{cal[0.15, 1]:.0f}",
+        "ret_n": ret["n"], "ret_b": f"{ret['brut']['meilleurs']:.2f}", "ret_p": f"{ret['par_joueur']['meilleurs']:.2f}",
+        "ret_c": f"{ret['commun']['meilleurs']:.2f}", "vm_e": f"{r['validation_minutes']['erreur_moyenne']:.1f}",
+        "vm_r": f"{r['validation_minutes']['r']:.3f}",
+        **{f"xi{i}_{c}": f"{x['forme_ic'][j]:.2f}".replace("-", "−") for i, x in ((1, a), (2, b))
+           for j, c in enumerate("bh")},
         "g1": p(a["groupe"]["0.1"]["p_corrige"]), "g2": p(b["groupe"]["0.1"]["p_corrige"]),
         "g2_05": p(b["groupe"]["0.05"]["p_corrige"]), "g2_20": p(b["groupe"]["0.2"]["p_corrige"]),
         "g2_sp": p(b["groupe_sans_profondeur"]["0.1"]["p_corrige"]),
@@ -89,7 +111,7 @@ def valeurs(r: dict) -> dict:
         "pw_m3": f"{cal[-0.3, 2]:.0f}", "pw_0": f"{cal[0, 2]:.0f}", "pw_15": f"{cal[0.15, 2]:.0f}",
         "acc_n": r["accord_fournisseurs"]["n"], "acc_s": f"{r['accord_fournisseurs']['score']:.2f}",
         "acc_min": f"{min(r['accord_fournisseurs']['mesures'].values()):.2f}",
-        "temoin": p(min(t["p_ecart"] for x in (a, b) for t in x["temoins"])),
+        "temoin": p(min(t["p_ecart"] for x in (a, b) for t in x["temoins"] if t["population"] == "ensemble")),
         "sc1": f"{r['sans_conduites']['podium'][0]['score']:.2f}",
         "sc2": f"{r['sans_conduites']['podium'][1]['score']:.2f}",
         "scp": p(r["sans_conduites"]["test"]["p_ecart"]), "grille": r["grille_xt"],
@@ -111,11 +133,12 @@ def tables(r: dict) -> dict:
                t["taille"], p(t["p_corrige"])]
               for s, x in [*deux, ("mean of both", r["deux_saisons"])]
               for cle in ("groupe", "groupe_sans_profondeur") if cle in x for q, t in x[cle].items()]
-    temoins = [[s, ecrit(t["population"]), ecrit(t["mesure"]), t["premier"], f"{t['ecart']:.2f}", p(t["p_ecart"])]
+    temoins = [[s, ecrit(t["population"]), ecrit(t["mesure"]), t["premier"], f"{100 * t['queue']:.0f}%", t["k"], f"{t['forme']:.2f}",
+                f"{t['ecart']:.2f}", p(t["p_ecart"])]
                for s, x in deux for t in x["temoins"]]
     a, b = (x["multivers"] for _, x in deux)
     multivers = [[ecrit(f), ecrit(n) if f != "queue" else f"{100 * float(n):.0f}%",
-                  *(f"{100 * y[f][n][c]:.1f}" for y in (a, b) for c in ("premier", "significatif"))]
+                  *(f"{100 * y[f][n][c]:.1f}" for y in (a, b) for c in ("premier", "deux_premiers", "significatif"))]
                  for f in a if isinstance(a[f], dict) for n in a[f]]
     lib = {(c["forme"], c["multiple"]): c["rejet_ecart"] for c in r["calibration_liberal"]}
     cal = [[f"{c['forme']:g}".replace("-", "−"), f"{c['multiple']:g}", f"{100 * c['rejet_ecart']:.1f}",
@@ -123,15 +146,15 @@ def tables(r: dict) -> dict:
            for c in r["calibration"]]
     accord = [[ecrit(k), f"{v:.2f}"] for k, v in
               [("score", r["accord_fournisseurs"]["score"]), *r["accord_fournisseurs"]["mesures"].items()]]
-    expo = [[s, f"{100 * float(q):.0f}%", p(t["p_premier"]), p(t["p_paire"])]
+    expo = [[s, f"{100 * float(q):.0f}%", p(t["p_premier"]), p(t["p_paire"]), p(t["p_ecart"])]
             for s, x in deux for q, t in x["exponentiel"].items()]
     return {
-        "t_expo": tableau(["Season", "Tail", "p, leader", "p, top two"], expo),
+        "t_expo": tableau(["Season", "Tail", "p, height of leader", "p, top two", "p, gap"], expo),
         "t_tests": tableau(["Season", "Measures", "Tail", "k", "Shape", "G", "p"], tests),
         "t_groupe": tableau(["Season", "Measures", "Tail", "Group size", "Corrected p"], groupe),
-        "t_temoins": tableau(["Season", "Population", "Measure", "Leader", "G", "p"], temoins),
-        "t_multivers": tableau(["Factor", "Level", "2015/16 first (%)", "2015/16 first, p < 0.05 (%)",
-                                "2017/18 first (%)", "2017/18 first, p < 0.05 (%)"], multivers),
+        "t_temoins": tableau(["Season", "Population", "Measure", "Leader", "Tail", "k", "Shape", "G", "p"], temoins),
+        "t_multivers": tableau(["Factor", "Level", "2015/16 first (%)", "top two (%)", "first, p < 0.05 (%)",
+                                "2017/18 first (%)", "top two (%)", "first, p < 0.05 (%)"], multivers),
         "t_calibration": tableau(["Shape ξ", "Multiple", "Primary test", "Liberal test"], cal),
         "t_accord": tableau(["Measure", "r"], accord)}
 

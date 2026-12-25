@@ -101,3 +101,23 @@ def test_etudier_retrouve_le_joueur_fabrique(championnat):
     r = replique.etudier(championnat, 5503)
     assert r["rang"] == 1 and r["joueur"]["proba"] > 0.99
     assert set(SOMMES) and len(r["scores"]) == r["n"]
+
+
+def test_intervalle_de_forme():
+    bas, haut = exception.intervalle_forme(np.r_[0.0, queue(0.1, k=200)], part=200 / 201)
+    assert bas < 0.1 < haut
+
+
+def test_exponentiel_reconnait_un_premier_aberrant():
+    x = np.r_[0.0, queue(0.0, graine=2)]
+    assert exception.tester_exponentiel(x, 80 / 81)["p_ecart"] > 0.05
+    x[x.argmax()] *= 5
+    r = exception.tester_exponentiel(x, 80 / 81)
+    assert r["p_premier"] < 0.01 and r["p_ecart"] < 0.01
+
+
+def test_retrecissement_valide_sur_faux_championnat(championnat):
+    from extraterrestre import validation
+    matchs = pd.DataFrame({"match_id": range(20), "date": range(20)})
+    r = validation.retrecissement(championnat, matchs)
+    assert r["n"] == 60 and set(r) == {"n", "brut", "commun", "par_joueur"}

@@ -24,13 +24,14 @@ football.
 
 ## En bref
 
-**L'un des deux meilleurs joueurs offensifs, oui ; un extraterrestre, ce n'est pas démontré.**
+**Par match, l'un des deux meilleurs joueurs offensifs ; un extraterrestre, ce n'est pas démontré.**
 En 2015/16, Messi a le meilleur score de 751 joueurs, et ce rang ne doit presque rien au
 hasard. Mais le premier d'une population a toujours de l'avance, et la sienne n'est pas
 plus grande que celle qu'aurait couramment un premier ordinaire. Pour trancher, on a fixé
 les règles par écrit, puis regardé une seconde saison, 2017/18, chez un autre fournisseur
 de données : **il y est deuxième sur 937, derrière Neymar**, et aucune des quatre hypothèses
-annoncées n'est confirmée.
+annoncées n'est confirmée. Et tout cela vaut *par match* : par ballon touché, il n'est que
+12ᵉ en 2017/18.
 
 > **Ce qui a changé.** Une première version concluait « en club, oui ; en Coupe du monde,
 > non ». Les deux moitiés tombent : la seconde saison ne confirme pas la première, et sa
@@ -137,9 +138,10 @@ des populations simulées sans aucun joueur à part, le premier a une avance au 
 forte **29 fois sur 100**.
 
 **Limites.** Le verdict dépend de ce qu'on suppose du sommet. S'il suivait exactement une
-loi exponentielle, Messi serait tout juste anormal (4 %). Et une seule saison détecte mal :
-si le sommet est dispersé, même un joueur à l'avance doublée passe le plus souvent
-inaperçu. « Pas démontré » ne veut donc pas dire « ordinaire ».
+loi exponentielle, son avance resterait dans la norme (8 %) et sa hauteur serait tout juste
+anormale (4 %), comme celle de Neymar deux ans plus tard. Et une seule saison détecte mal :
+si le sommet est dispersé, même un joueur deux fois plus haut au-dessus du lot passe le plus
+souvent inaperçu. « Pas démontré » ne veut donc pas dire « ordinaire ».
 
 ### 2. Aucun point faible
 
@@ -222,8 +224,9 @@ points en Coupe du monde.
 prédit pour Messi, à 95 %.
 
 **Ce qu'on en conclut.** En 2018 il est dans le bas de la fourchette, sans en sortir : 1,8
-point, pour 2,6 attendus. Avec les données StatsBomb, il est sous l'attente en 2018 et
-exactement dessus en 2022. On ne peut pas affirmer que le maillot argentin le diminue plus
+point, pour 2,6 attendus. Avec les données StatsBomb, non montrées ici, il en sort de peu en
+2018 (1,80 pour un minimum de 1,91) et tombe juste en 2022. Et cette sortie tient à un seul
+autre joueur : sans Neymar dans le calcul, elle disparaît. On ne peut pas affirmer que le maillot argentin le diminue plus
 qu'un autre.
 
 **Limites.** Presque personne ne part d'aussi haut que lui : la prédiction prolonge une
@@ -256,12 +259,12 @@ ses coéquipiers.
 n'y arrive. Mais ses coéquipiers dépassent eux aussi le modèle, de 22 %, alors que leurs
 adversaires sont à −4 %. Le modèle sous-estime donc les occasions du Barça, ou le Barça
 recrute de bons finisseurs. En corrigeant de cet effet, l'excès tombe de 146 à 90 buts, et
-reste hors de portée du hasard.
+reste hors de portée du hasard, même en comptant l'incertitude sur ces 22 %.
 
 **Limites.** Les occasions de ses coéquipiers viennent souvent de Messi : la correction
 lui retire peut-être une part de son propre mérite.
 
-### 9. Seconde saison : deux joueurs à part, plutôt qu'un
+### 9. Seconde saison : une cassure après le deuxième, pas après le premier
 
 ![Les vingt meilleurs scores de chaque saison, comparés à une population ordinaire](reports/figures/12_queues.png)
 
@@ -270,10 +273,10 @@ l'endroit où devrait se trouver chaque rang dans une population sans joueur à 
 
 **Ce qu'on en conclut.** En 2017/18, Neymar (4,7) devance Messi (4,3) ; le troisième, De
 Bruyne, est à 2,2. La cassure n'est pas derrière le premier mais derrière le **deuxième**.
-Un test conçu pour repérer un groupe de tête la juge peu compatible avec le hasard (3 %).
+Un test conçu pour repérer un groupe de tête la juge peu compatible avec le hasard (4 %).
 
 **Limites.** Ce dernier test a été ajouté après avoir vu les données, et il ne montre rien
-de tel en 2015/16 (67 %) : c'est une piste, pas une preuve. Neymar n'a joué que 1 869
+de tel en 2015/16 (68 %) : c'est une piste, pas une preuve. Neymar n'a joué que 1 869
 minutes, dans un Paris dominateur et un autre championnat.
 
 ### Ce qui ferait changer d'avis
@@ -289,8 +292,10 @@ volume**, pas de ce que chacun de ses ballons serait sans égal.
 ![Part des variantes croisées qui classent Messi premier, selon l'unité et la saison](reports/figures/13_multivers.png)
 
 Si l'on croise tous les choix, l'unité fait presque tout. Par 90 minutes, il est premier dans
-92 % des variantes de 2015/16 ; par ballon touché, dans 26 %. En 2017/18, il l'est dans 12 %
-de l'ensemble.
+92 % des variantes de 2015/16 ; par ballon touché, dans 26 %. En 2017/18, il est toujours
+dans les deux premiers par 90 minutes, mais dans 5 % des variantes seulement par ballon
+touché. (La « part de l'équipe » y est calculée plus simplement que dans la figure
+précédente, d'où un rang un peu différent.)
 
 ## Glossaire
 
@@ -343,6 +348,7 @@ src/extraterrestre/
 ├── replique.py     le protocole appliqué aux deux saisons
 ├── robustesse.py   vingt-cinq variantes, une par choix
 ├── quality.py      quinze contrôles de qualité
+├── validation.py   vérification de la règle des minutes et du rétrécissement
 ├── viz.py          onze figures
 ├── viz_article.py  quatre figures de l'article, en deux langues
 └── pipeline.py     orchestration (python -m extraterrestre.pipeline)

@@ -6,11 +6,12 @@ Les règles sont figées dans docs/protocole.md, publié avant le calcul de la r
 from __future__ import annotations
 
 import json
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
 
-from . import analyse, config, exception, features, wyscout
+from . import analyse, config, exception, features, validation, wyscout
 from .features import MESURES
 
 SEUIL = 0.05
@@ -37,11 +38,13 @@ def etudier(table: pd.DataFrame, joueur: int) -> dict:
     # Témoins : le premier de CHAQUE mesure et de chaque championnat passe le même test.
     temoins = [{"population": "ensemble", "mesure": m, "premier_id": int(
         pop.loc[pop[f"{m}_90"].idxmax(), "joueur_id"]), "premier": pop.loc[
-        pop[f"{m}_90"].idxmax(), "joueur"], **exception.tester(pop[f"{m}_90"])} for m in MESURES]
+        pop[f"{m}_90"].idxmax(), "joueur"], "queue": 0.10,
+        **exception.tester(pop[f"{m}_90"])} for m in MESURES]
     for nom, g in note.groupby("championnat"):
         h = g.sort_values("score", ascending=False).iloc[0]
-        temoins.append({"population": nom, "mesure": "score", "premier_id": int(h["joueur_id"]),
-                        "premier": h["joueur"], **exception.tester(g["score"], 0.20)})
+        temoins += [{"population": nom, "mesure": "score", "premier_id": int(h["joueur_id"]),
+                     "premier": h["joueur"], "queue": q, **exception.tester(g["score"], q)}
+                    for q in (0.10, 0.20)]
     colonnes = ["joueur_id", "joueur", "brut", "latent", "erreur", "proba"]
     return {"n": len(pop), "rang": rang(note), "rang_sans_profondeur": rang(sans),
             "fiabilite": modele["fiabilite_score"],
@@ -53,6 +56,7 @@ def etudier(table: pd.DataFrame, joueur: int) -> dict:
                                        for q in (0.05, 0.10, 0.20)},
             "exponentiel": {str(q): exception.tester_exponentiel(note["score"], q)
                             for q in (0.05, 0.10, 0.20)},
+            "forme_ic": exception.intervalle_forme(note["score"]),
             "scores": note["score"].round(4).tolist(),
             "test_liberal": exception.tester(note["score"], avec_premier=False),
             "temoins": temoins,
@@ -61,37 +65,38 @@ def etudier(table: pd.DataFrame, joueur: int) -> dict:
 
 
 def mondial(club: pd.DataFrame, tournoi: pd.DataFrame, joueur: int,
-            joueur_tournoi: int | None = None, liens: dict | None = None) -> dict:
+            sans: int | None = None) -> dict:
     """Score au Mondial prédit par le score en club, chez les AUTRES joueurs communs."""
     pop = analyse.population(club)
     moyenne, ecart = analyse.etalon(pop)
     x = analyse.ecarts(pop, moyenne, ecart).mean(axis=1)
-    x.index = pop["joueur_id"].map(liens) if liens else pop["joueur_id"]
+    x.index = pop["joueur_id"]
     q = features.profils(tournoi, minutes_min=MINUTES_MONDIAL).set_index("joueur_id")
     y = analyse.ecarts(q, moyenne, ecart).mean(axis=1)
     ids = [i for i in x.index if i in y.index and i == i]
     d = pd.DataFrame({"club": x[ids], "mondial": y[ids], "minutes": q.loc[ids, "minutes"],
                       "joueur": q.loc[ids, "joueur"]})
-    moi = joueur_tournoi or joueur
-    if moi not in d.index:
-        return {"n": len(d), "absent": True}
-    autres = d.drop(index=moi)
-    r = exception.prediction(autres["club"], autres["mondial"], d.at[moi, "club"],
-                             d.at[moi, "mondial"], poids=autres["minutes"])
-    return {**r, "points": d.reset_index(names="joueur_id").to_dict("records")}
+    autres = d.drop(index=joueur)
+
+    def predire(t):
+        return exception.prediction(t["club"], t["mondial"], d.at[joueur, "club"],
+                                    d.at[joueur, "mondial"], poids=t["minutes"])
+    return {**predire(autres), "sans_neymar": predire(autres.drop(index=sans)), "points": d.reset_index(names="joueur_id").to_dict("records")}
 
 
 def retour_moyenne(avant: pd.DataFrame, apres: pd.DataFrame, liens: pd.DataFrame,
-                   joueur: int) -> dict:
+                   joueur: int, sans: int) -> dict:
     """Score 2017/18 prédit par le score 2015/16 : le premier retombe-t-il dans le rang ?"""
     a, b = analyse.noter(analyse.population(avant)), analyse.noter(analyse.population(apres))
     d = (liens.merge(a[["joueur_id", "joueur", "score"]], left_on="statsbomb", right_on="joueur_id")
          .merge(b[["joueur_id", "score"]], left_on="wyscout", right_on="joueur_id",
                 suffixes=("_avant", "_apres")))
     moi, autres = d[d["statsbomb"] == joueur], d[d["statsbomb"] != joueur]
-    r = exception.prediction(autres["score_avant"], autres["score_apres"],
-                             moi["score_avant"].iloc[0], moi["score_apres"].iloc[0])
-    return {**r, "points": d[["statsbomb", "joueur", "score_avant", "score_apres"]]
+
+    def predire(t):
+        return exception.prediction(t["score_avant"], t["score_apres"],
+                                    moi["score_avant"].iloc[0], moi["score_apres"].iloc[0])
+    return {**predire(autres), "sans_neymar": predire(autres[autres["statsbomb"] != sans]), "points": d[["statsbomb", "joueur", "score_avant", "score_apres"]]
             .to_dict("records")}
 
 
@@ -116,10 +121,13 @@ def accord_fournisseurs(sb_mondial: pd.DataFrame, wy_mondial: pd.DataFrame,
 
 
 def resume_multivers(mv: pd.DataFrame) -> dict:
-    r = {"variantes": len(mv), "premier": float((mv["rang"] == 1).mean()),
+    r = {"variantes": len(mv), "classements": len(mv) // len(exception.CHOIX["queue"]),
+         "premier": float((mv["rang"] == 1).mean()),
+         "deux_premiers": float((mv["rang"] <= 2).mean()),
          "significatif": float((mv["p"] < SEUIL).mean()), "rang_median": float(mv["rang"].median())}
     for c in [*exception.CHOIX, "profondeur"]:
         r[c] = {str(k): {"premier": float((g["rang"] == 1).mean()),
+                         "deux_premiers": float((g["rang"] <= 2).mean()),
                          "significatif": float((g["p"] < SEUIL).mean())} for k, g in mv.groupby(c)}
     return r
 
@@ -154,17 +162,32 @@ def tout() -> dict:
     ligues = wy[~wy["competition"].isin(["Mondial 2018", "Euro 2016"])].rename(
         columns={"competition": "championnat"})
     tournoi = wy[wy["competition"] == "Mondial 2018"]
-    r = {"statsbomb_2015_16": etudier(ref, config.MESSI),
-         "wyscout_2017_18": etudier(ligues, wyscout.MESSI)}
-    for nom, t, j in (("statsbomb_2015_16", ref, config.MESSI),
-                      ("wyscout_2017_18", ligues, wyscout.MESSI)):
-        r[nom]["multivers"] = resume_multivers(exception.multivers(t, j))
-    r["mondial_2018_wyscout"] = mondial(ligues, tournoi, wyscout.MESSI)
+    saisons = {"statsbomb_2015_16": (ref, config.MESSI), "wyscout_2017_18": (ligues, wyscout.MESSI)}
+    with ProcessPoolExecutor(3) as pool:          # les parties longues sont indépendantes
+        multi = {k: pool.submit(exception.multivers, *v) for k, v in saisons.items()}
+        calibrage = {
+            "calibration": pool.submit(exception.calibrer),
+            "calibration_groupe": pool.submit(exception.calibrer_groupe),
+            "calibration_liberal": pool.submit(exception.calibrer, multiple=(1.0, 2.0),
+                                               avec_premier=False)}
+        etudes = {k: pool.submit(etudier, *v) for k, v in saisons.items()}
+        r = {k: {**etudes[k].result(), "multivers": resume_multivers(multi[k].result())}
+             for k in saisons}
+        r |= {k: v.result() for k, v in calibrage.items()}
+    r["calibration_exponentiel"] = exception.calibrer_exponentiel()
+    for k, (t, j) in saisons.items():
+        z = exception.base(t, "100 ballons", "aucune", ("attaquant", "milieu"), 900, "ensemble")
+        s = z.set_index("joueur_id").mean(axis=1)
+        r[k]["rang_par_ballon"] = int((s > s[j]).sum()) + 1
+    neymar = {k: next(x["joueur_id"] for x in r[k]["podium"] if x["joueur"].startswith("Neymar"))
+              for k in saisons}
+    r["mondial_2018_wyscout"] = mondial(ligues, tournoi, wyscout.MESSI, neymar["wyscout_2017_18"])
     for (c, s), nom in config.MONDIAUX.items():
         ids = matchs.loc[(matchs["competition_id"] == c) & (matchs["season_id"] == s), "match_id"]
         r[f"{nom.lower().replace(' ', '_')}_statsbomb"] = mondial(
-            ref, sb[sb["match_id"].isin(ids)], config.MESSI)
-    r["retour_moyenne"] = retour_moyenne(ref, ligues, liens, config.MESSI)
+            ref, sb[sb["match_id"].isin(ids)], config.MESSI, neymar["statsbomb_2015_16"])
+    r["retour_moyenne"] = retour_moyenne(ref, ligues, liens, config.MESSI,
+                                         neymar["statsbomb_2015_16"])
     d = pd.DataFrame(r["retour_moyenne"]["points"])
     deux = d[["score_avant", "score_apres"]].mean(axis=1)
     r["deux_saisons"] = {"n": len(d), "premier": d.loc[deux.idxmax(), "joueur"],
@@ -179,12 +202,10 @@ def tout() -> dict:
     r["sans_conduites"] = json.loads(
         (config.PROCESSED / "sans_conduites.json").read_text(encoding="utf-8"))
     temps = ligues.groupby("joueur_id")["minutes"].sum()
-    neymar = next(x["joueur_id"] for x in r["wyscout_2017_18"]["podium"] if x["joueur"] == "Neymar")
-    r["minutes_2017_18"] = {"messi": temps[wyscout.MESSI], "neymar": temps[neymar]}
+    r["minutes_2017_18"] = {"messi": temps[wyscout.MESSI], "neymar": temps[neymar["wyscout_2017_18"]]}
     r["grille_xt"] = f"{config.GRILLE_XT[0]} × {config.GRILLE_XT[1]}"
-    r["calibration"] = exception.calibrer(multiple=(1.0, 1.5, 2.0, 3.0))
-    r["calibration_exponentiel"] = exception.calibrer_exponentiel()
-    r["calibration_liberal"] = exception.calibrer(multiple=(1.0, 2.0), avec_premier=False)
+    r["validation_minutes"] = json.loads(validation.FICHIER.read_text(encoding="utf-8"))
+    r["validation_retrecissement"] = validation.retrecissement(ref, matchs)
     (config.REPORTS / "article.json").write_text(
         json.dumps(r, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     return r

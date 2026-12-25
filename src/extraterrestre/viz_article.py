@@ -57,8 +57,8 @@ def queues(r: dict, langue: str):
         ax.set_xticks([1, 5, 10, 15, 20])
         ax.set_xlabel("rank" if en else "rang")
     axes[0].set_ylabel("composite score" if en else "score")
-    viz._habiller(fig, "In 2017/18, two players, not one, stand clear of the field" if en else
-                  "En 2017/18, deux joueurs, et non un, se détachent des autres",
+    viz._habiller(fig, "In 2017/18, the widest break comes after the second player" if en else
+                  "En 2017/18, la plus nette cassure vient après le deuxième joueur",
                   "Twenty highest scores; band: 5–95% range of each rank in a population with a regular upper tail"
                   if en else "Les vingt meilleurs scores ; bande : intervalle à 90 % de chaque rang dans une population à la queue régulière",
                   _source(langue))
@@ -105,19 +105,19 @@ def puissance(r: dict, langue: str):
         fins.append(100 * g["rejet_ecart"].iloc[-1])
     for f, y in zip(formes, fins):
         t = f"ξ = {f:g}".replace("-", "−")
-        ax.text(3.05, y, t if en else t.replace(".", ","), va="center", fontsize=9.5)
-    ax.axhline(5, color=ENCRE2, linewidth=1, linestyle=":")
+        ax.text(3.05, y - (2.2 if f == 0.3 else 0), t if en else t.replace(".", ","), va="center", fontsize=9.5)
+    ax.plot([0.95, 3], [5, 5], color=ENCRE2, linewidth=1, linestyle=":")
     ax.set_xlim(0.95, 3.35)
     ax.set_ylim(0, 100)
     ax.set_xticks([1, 1.5, 2, 3])
     ax.set_xlabel("leader's exceedance multiplied by (1 = no anomaly)" if en else
-                  "avance du premier multipliée par (1 = aucune anomalie)")
+                  "dépassement du premier multiplié par (1 = aucune anomalie)")
     ax.set_ylabel("rejections, %" if en else "détections, %")
-    viz._habiller(fig, "With a heavy tail, even a tripled lead usually goes undetected" if en else
-                  "Si la queue est lourde, même une avance triplée passe inaperçue",
+    viz._habiller(fig, "With a heavy tail, even a tripled exceedance usually goes undetected" if en else
+                  "Si la queue est lourde, même un dépassement triplé passe inaperçu",
                   "Simulated populations of 75 exceedances; ξ: tail shape; dotted line: nominal 5% level" if en else
                   "Populations simulées de 75 dépassements ; ξ : forme de la queue ; pointillé : seuil de 5 %",
-                  _source(langue))
+                  "Simulated data." if en else "Données simulées.")
     return fig
 
 
@@ -142,13 +142,13 @@ def predictions(r: dict, langue: str):
         for i, c, n in ((moi, BLEU, "Messi"), (lui, ORANGE, "Neymar")):
             j = p[p[ident] == i].iloc[0]
             ax.scatter(j[x], j[y], s=60, color=c, zorder=4)
-            ax.annotate(n, (j[x], j[y]), (0, 9), textcoords="offset points",
-                        ha="right" if n == "Messi" else "center", fontsize=9.5)
+            ax.annotate(n, (j[x], j[y]), (-28, -4) if n == "Messi" else (0, 9), textcoords="offset points",
+                        ha="center", fontsize=9.5)
         ax.set_xlabel(noms[0])
         ax.set_ylabel(noms[1])
         ax.set_title(titre[0 if en else 1], loc="left", fontsize=10.5)
-    viz._habiller(fig, "Messi stays within the range predicted by the other players' trend" if en else
-                  "Messi reste dans la fourchette que prédit la tendance des autres joueurs",
+    viz._habiller(fig, "In these comparisons, Messi stays within the predicted range" if en else
+                  "Dans ces deux comparaisons, Messi reste dans la fourchette attendue",
                   "Bar: 95% prediction interval for Messi, from a line fitted without him" if en else
                   "Barre : intervalle de prédiction à 95 % pour Messi, droite ajustée sans lui", _source(langue))
     return fig
