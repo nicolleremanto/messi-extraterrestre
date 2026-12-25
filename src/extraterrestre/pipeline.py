@@ -9,9 +9,10 @@ import time
 
 import pandas as pd
 
-from . import analyse, collect, config, features, parse, quality, robustesse, xt
+from . import analyse, collect, config, features, parse, quality, replique, robustesse, wyscout, xt
 
-ETAPES = ["collecte", "parsing", "tables", "qualite", "resultats", "robustesse", "figures"]
+ETAPES = ["collecte", "parsing", "tables", "qualite", "resultats", "robustesse", "figures",
+          "wyscout", "article"]
 
 
 def charger(nom: str) -> pd.DataFrame:
@@ -125,6 +126,13 @@ def main(arguments=None) -> int:
         elif etape == "figures":
             from . import viz
             viz.tout()
+        elif etape == "wyscout":
+            wyscout.preparer()
+            replique.sans_conduites()
+        elif etape == "article":
+            from . import viz_article
+            replique.tout()
+            viz_article.tout()
         print(f"[{etape}] {time.perf_counter() - debut:.1f} s")
     return 0
 

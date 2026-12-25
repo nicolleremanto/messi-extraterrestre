@@ -22,3 +22,19 @@
 * Score présenté en « écarts-types » alors que c'est une moyenne d'écarts-types, de dispersion 0,69.
 * Baisse en Coupe du monde attribuée au petit nombre de matchs, sans le tester. Le test dit le contraire.
 * Saisons 2004-2008 décrites comme « incomplètes à la source » : il ne manque qu'un match. Messi jouait peu, c'est tout.
+
+## 25 décembre 2026 : passage à l'étude
+
+| Décision | Raison |
+| --- | --- |
+| Chercher une seconde saison | une relecture sévère a jugé la rareté non établie : premier choisi après coup, une seule saison |
+| Publier un protocole avant de regarder | pour ne pas ajuster les règles au résultat |
+| Remplacer l'estimation de rareté par un test calibré | l'ancienne ignorait la sélection du premier et l'incertitude sur la queue |
+| Inclure le premier dans l'ajustement de la queue | l'exclure donne trop de fausses alertes, comme le montrent les simulations |
+| Retirer « en Coupe du monde, non » | la baisse n'est pas nettement plus forte que celle des autres joueurs de haut niveau |
+
+**Résultat contraire à la première version.** Aucune des quatre hypothèses n'est confirmée en 2017/18. Le titre et le résumé ont été
+réécrits en conséquence, comme le protocole l'imposait.
+
+**Ajouts faits après avoir vu les résultats** : test du groupe de tête, comparaison des fournisseurs, variante sans conduites,
+comparaison avec une queue exponentielle. Ils sont signalés comme exploratoires.

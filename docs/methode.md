@@ -47,11 +47,11 @@ variantes qui retirent une famille entière.
 donc en points.
 
 **Rareté.** Les scores ne suivent pas une loi normale (asymétrie de 0,8 sans Messi) : lire la position de Messi dans une
-table gaussienne donnerait une rareté astronomique, spectaculaire et fausse. On ajuste une loi de Pareto généralisée aux
-dépassements du neuvième décile, *sans Messi*. Résultat : 1 sur 8 700, avec une borne haute de 1 sur 1 230. La borne basse du
-bootstrap est nulle, car certains tirages donnent une queue bornée. Le début de la queue est lui aussi un choix : du quantile 80 % au
-quantile 95 %, le nombre de joueurs attendus à ce niveau va de 0,015 à 0,09, sans tendance régulière. On ne retient que « moins
-d'un sur dix avec les neuf mesures ».
+table gaussienne donnerait une rareté astronomique, spectaculaire et fausse. La première version extrapolait la queue des
+*autres* joueurs et trouvait 0,09 joueur attendu à son niveau. Ce calcul trompe : Messi a été choisi *parce qu'il* est
+premier, et l'incertitude sur la forme de la queue n'était pas comptée. Il est remplacé par un test calibré
+(`exception.tester`) : avance du premier divisée par le dépassement moyen des autres, comparée à celle de populations
+simulées, le premier étant inclus dans l'ajustement. p = 0,29.
 
 **Hasard.** Bootstrap sur les matchs du joueur. L'étalon (moyenne et écart-type de la population) reste fixe : on mesure
 l'incertitude du joueur, pas celle de la population.
@@ -102,3 +102,9 @@ Publié au même titre que le reste :
 Classer des joueurs d'époques différentes ; juger le jeu défensif ; séparer complètement le joueur de son équipe ; dire ce
 que Messi aurait fait ailleurs. Les saisons 2004/05 à 2007/08 sont plus incertaines que les suivantes parce que Messi y a peu
 joué ; un seul de ses matchs, en 2007/08, manque à la source.
+
+## La seconde saison
+
+Le [protocole](protocole.md) a été publié avant tout calcul par joueur sur 2017/18. Aucune des quatre hypothèses n'y est
+confirmée. La méthode, les calibrages, les écarts au protocole et tous les tableaux sont dans
+[l'article](../article/manuscript.md) et son [supplément](../article/supplement.md).

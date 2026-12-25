@@ -271,11 +271,40 @@ def construire(processus: int = 2) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataF
     return table, matchs, a[a["genre"] == "Shot"]
 
 
-if __name__ == "__main__":
+def controler(table: pd.DataFrame, matchs: pd.DataFrame, tirs: pd.DataFrame) -> None:
+    """Contrôles bloquants : des totaux connus d'avance, aucun chiffre par joueur."""
+    compte = matchs["competition"].value_counts().to_dict()
+    if compte != ATTENDUS:
+        raise ValueError(f"calendriers incomplets : {compte}")
+    officiels = matchs[["buts_domicile", "buts_exterieur"]].to_numpy().sum()
+    # Les tirs n'incluent pas les buts contre son camp : 2 à 5 % du total.
+    part = tirs["reussi"].sum() / officiels
+    if not 0.94 < part < 0.99:
+        raise ValueError(f"{part:.1%} des buts officiels retrouvés dans les tirs")
+    jeu = tirs[~tirs["penalty"]]
+    if abs(jeu["xg"].sum() / jeu["reussi"].sum() - 1) > 0.02:
+        raise ValueError("xG mal calibrés")
+
+
+def preparer() -> None:
+    """Télécharge, met à plat, contrôle et écrit les tables versionnées."""
     collecter()
-    t, m, tirs = construire()
-    config.INTERIM.mkdir(parents=True, exist_ok=True)
-    t.to_parquet(config.INTERIM / "wyscout_joueur_match.parquet")
-    m.to_parquet(config.INTERIM / "wyscout_matchs.parquet")
-    joueurs().to_parquet(config.INTERIM / "wyscout_joueurs.parquet")
-    tirs.drop(columns=["tir_lie"]).to_parquet(config.INTERIM / "wyscout_tirs.parquet")
+    table, matchs, tirs = construire()
+    controler(table, matchs, tirs)
+    identites = joueurs()
+    table.to_parquet(config.PROCESSED / "wyscout_joueur_match.parquet", compression="zstd")
+    matchs.to_parquet(config.PROCESSED / "wyscout_matchs.parquet", compression="zstd")
+    sb = pd.read_parquet(config.PROCESSED / "joueur_match.parquet")
+    m = pd.read_parquet(config.PROCESSED / "matchs.parquet").set_index("match_id")
+    saison, compet = (sb["match_id"].map(m[c]) for c in ("season_id", "competition_id"))
+    mondial = table.loc[table["competition"] == "Mondial 2018", "joueur_id"]
+    for nom, garder, candidats in (
+            ("appariement", saison == 27, identites),
+            ("appariement_mondial", (compet == 43) & (saison == 3),
+             identites[identites["joueur_id"].isin(mondial)])):
+        a = sb[garder].drop_duplicates("joueur_id")[["joueur_id", "joueur"]]
+        apparier(a, candidats).to_parquet(config.PROCESSED / f"{nom}.parquet")
+
+
+if __name__ == "__main__":
+    preparer()

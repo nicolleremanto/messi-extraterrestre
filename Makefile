@@ -1,6 +1,6 @@
 # Raccourcis du projet. « make » seul affiche l'aide.
 .DEFAULT_GOAL := aide
-.PHONY: aide installation pipeline rapide qualite figures tests rapport
+.PHONY: aide installation pipeline rapide qualite figures article tests rapport
 
 PYTHON ?= python
 export PYTHONPATH := $(CURDIR)/src$(if $(PYTHONPATH),:$(PYTHONPATH))
@@ -24,6 +24,10 @@ qualite:                  ## contrôles de qualité des tables
 
 figures:                  ## régénère uniquement les figures
 	$(PIPELINE) --etapes figures
+
+article:                  ## refait l'étude des deux saisons et l'article
+	$(PIPELINE) --etapes article
+	$(PYTHON) article/construire.py
 
 tests:                    ## suite de tests
 	$(PYTHON) -m pytest -q

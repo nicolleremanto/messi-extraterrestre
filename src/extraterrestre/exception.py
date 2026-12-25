@@ -73,6 +73,36 @@ def tester(scores: np.ndarray, part: float = 0.10, tirages: int = 4000,
             "p_ecart": float((1 + (g0 >= g).sum()) / (tirages + 1))}
 
 
+def ecarts_groupe(exces: np.ndarray, taille_max: int = 5) -> np.ndarray:
+    """(r-ième − suivant) / dépassement moyen du reste, pour r = 1 … taille_max."""
+    x = np.sort(exces, axis=-1)[..., ::-1]
+    return np.stack([(x[..., r - 1] - x[..., r]) / x[..., r:].mean(axis=-1)
+                     for r in range(1, taille_max + 1)], axis=-1)
+
+
+def tester_groupe(scores: np.ndarray, part: float = 0.10, taille_max: int = 5,
+                  tirages: int = 4000, graine: int = config.GRAINE) -> dict:
+    """Un petit groupe de tête est-il détaché du reste ? La taille du groupe est inconnue.
+
+    Deux joueurs hors norme se masquent l'un l'autre dans le test du premier. On cherche donc
+    la plus nette des coupures après 1, 2, … joueurs, et on corrige de cette recherche en la
+    refaisant dans chaque tirage (minimum des p). Analyse ajoutée APRÈS avoir vu la réplique.
+    """
+    rng = np.random.default_rng(graine)
+    s = np.sort(np.asarray(scores, float))
+    k = max(int(round(part * len(s))), 10)
+    exces = s[-k:] - s[-k - 1]
+    g = ecarts_groupe(exces, taille_max)
+    forme = float(ajuster(exces))
+    formes = np.clip(2 * forme - ajuster(tirer(np.full(tirages, forme), (tirages, k), rng)),
+                     -1.0, 0.9)
+    g0 = ecarts_groupe(tirer(formes, (tirages, k), rng), taille_max)
+    p = (1 + (g0 >= g).sum(axis=0)) / (tirages + 1)
+    rangs = (tirages + 1 - stats.rankdata(g0, axis=0, method="min")) / tirages
+    return {"p_par_taille": p.tolist(), "taille": int(p.argmin()) + 1, "forme": forme, "k": k,
+            "p_corrige": float((1 + (rangs.min(axis=1) <= p.min()).sum()) / (tirages + 1))}
+
+
 def calibrer(formes=(-0.3, -0.15, 0.0, 0.15, 0.3), k: int = 75, multiple=(1.0, 1.5, 2.0, 3.0),
              essais: int = 400, tirages: int = 400, graine: int = config.GRAINE,
              avec_premier: bool = True) -> list[dict]:
@@ -254,3 +284,35 @@ def prediction(x: np.ndarray, y: np.ndarray, x0: float, y0: float, poids=None) -
             "attendu": float(v @ b), "bas": float(v @ b - q * et), "haut": float(v @ b + q * et),
             "observe": float(y0), "t": float(t), "p_haut": float(stats.t.sf(t, ddl)),
             "p_bas": float(stats.t.cdf(t, ddl))}
+
+
+def tester_exponentiel(scores, part: float = 0.10, tirages: int = 20_000,
+                       graine: int = config.GRAINE) -> dict:
+    """Rapport « r plus grands dépassements / somme des autres », sous une queue exponentielle.
+
+    C'est la forme la plus simple des tests de la famille étudiée par Sornette et Wei (2026).
+    La queue y est supposée exponentielle au lieu d'être estimée : plus puissant si c'est vrai.
+    """
+    s = np.sort(np.asarray(scores, dtype=float))
+    k = int(round(part * len(s)))
+    x = np.vstack([s[-k:] - s[-k - 1],
+                   np.random.default_rng(graine).exponential(size=(tirages, k))])
+    x = np.sort(x, axis=1)[:, ::-1]
+    p = {}
+    for r in (1, 2):
+        t = x[:, :r].sum(axis=1) / x[:, r:].sum(axis=1)
+        p[str(r)] = float((1 + (t[1:] >= t[0]).sum()) / (1 + tirages))
+    return {"k": k, "p_premier": p["1"], "p_paire": p["2"]}
+
+
+def calibrer_exponentiel(formes=(-0.3, -0.15, 0.0, 0.15, 0.3), k: int = 75, essais: int = 20_000,
+                         graine: int = config.GRAINE) -> dict:
+    """Taux de rejet du test exponentiel (premier seul) quand la vraie forme n'est pas nulle."""
+    rng = np.random.default_rng(graine)
+
+    def rapport(x):
+        m = x.max(axis=1)
+        return m / (x.sum(axis=1) - m)
+    critique = np.quantile(rapport(rng.exponential(size=(essais, k))), 0.95)
+    return {f"{f:g}": float((rapport(tirer(np.full(essais, f), (essais, k), rng)) > critique).mean())
+            for f in formes}

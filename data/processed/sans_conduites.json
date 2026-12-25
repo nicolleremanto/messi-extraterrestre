@@ -1,0 +1,25 @@
+{
+ "podium": [
+  {
+   "joueur": "Lionel Andrés Messi Cuccittini",
+   "score": 4.590177626786808
+  },
+  {
+   "joueur": "Neymar da Silva Santos Junior",
+   "score": 2.8300566468329764
+  },
+  {
+   "joueur": "Ángel Fabián Di María Hernández",
+   "score": 2.686869272887094
+  }
+ ],
+ "test": {
+  "hauteur": 7.838484895004006,
+  "ecart": 3.6035269574480906,
+  "forme": 0.277391435644585,
+  "k": 75,
+  "n": 751,
+  "p_hauteur": 0.4921269682579355,
+  "p_ecart": 0.3014246438390402
+ }
+}

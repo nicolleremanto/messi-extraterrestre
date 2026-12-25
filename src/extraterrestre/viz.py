@@ -18,6 +18,9 @@ GRIS, ENCRE, ENCRE2 = "#b8b8b8", "#191919", "#666666"
 SOURCE = "Données : StatsBomb Open Data. Calculs de l'auteur."
 
 
+POINT = mpl.ticker.ScalarFormatter.__call__      # format d'origine, pour les figures anglaises
+
+
 def _virgule(formateur):
     if getattr(formateur, "virgule", False):
         return formateur

@@ -14,6 +14,17 @@ taille et une empreinte SHA-256 de l'ensemble.
 Les événements bruts ne sont pas redistribués ici : seules le sont des tables agrégées par joueur et par match, et la liste
 des tirs avec leur xG, nécessaires pour relire le rapport.
 
+## Seconde source : Wyscout
+
+| | |
+| --- | --- |
+| Source | Pappalardo et al. (2019), [Scientific Data 6, 236](https://doi.org/10.1038/s41597-019-0247-7), licence CC BY 4.0 |
+| Copie utilisée | dépôt public `koenvo/wyscout-soccer-match-event-dataset`, version figée dans `wyscout.py` ; l'hébergeur d'origine n'était pas accessible |
+| Périmètre | cinq championnats 2017/18 (1 826 matchs), Mondial 2018 (64), Euro 2016 (51, non utilisé) |
+
+Les tables agrégées de `data/processed/wyscout_*.parquet` et `appariement*.parquet` en dérivent et restent sous CC BY 4.0. Aucune
+composition d'équipe dans cette copie : les minutes sont déduites de la première et de la dernière action de chaque joueur.
+
 ## Pièges rencontrés
 
 * **Bundesliga 2015/16** : au catalogue, mais 34 matchs sur 306. Écartée.
